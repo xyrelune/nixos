@@ -11,6 +11,10 @@
       enable = true;
       user = "media";
       group = "media";
+      withPlugins = p: [
+        p.discord-rich-presence
+        p.apple-music
+      ];
       settings = {
         MusicFolder = "/mnt/multimedia/flac-music";
         Plugins = {
