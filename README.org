@@ -2289,7 +2289,7 @@ The default hosts structure goes as follows
           "BASE_URL" = "http://192.168.0.122:9078";
           "TZ" = "Asia/Kolkata";
           };
-          user = "kin:users";
+          user = "1000:100";
           volumes = [
           "/home/kin/data/multi-scrobbler/config:/config:rw"
           ];
