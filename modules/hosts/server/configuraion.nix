@@ -71,6 +71,7 @@
                 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqwo+dVBZ/0ViHWWZzjsZdCWwrMZ0QnUo544HBKQnJb vaultwarden"
                 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxVlxVFijFN9F++pFEZ2inr1luv21zsg/tKCdmeUnys u0_a433@localhost"
                 "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAwOPAo/notPS5MuVByGErX+z3u8E2DurdDWtIDWlex+ kin@VM-82e85f01-2934-46c8-9e14-14bf8557c4a5"
+                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID/7WjVkk+kwkriApZXtZShpLXh5H7LjinboZTe6pV4t u0_a132@waydroid"
               ];
             };
           };

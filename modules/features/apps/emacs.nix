@@ -18,7 +18,6 @@
       startWithGraphical = true;
     };
     users.users.kin.packages = with pkgs; [
-      nixd
       (python3.withPackages ( ps: with ps; [
         numpy
         pandas
