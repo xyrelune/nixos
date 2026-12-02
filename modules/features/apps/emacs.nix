@@ -32,6 +32,7 @@
       pyright
       texliveFull
       lsd
+      gcc
     ];
   });
   perSystem = {
@@ -197,9 +198,11 @@
           :config
           (require 'ob-python)
           (require 'ob-R)
+          (require 'ob-C)
           (org-babel-do-load-languages
            'org-babel-load-languages
            '((python . t)
+             (C . t)
              (R . t))))
            
         ;; org-agenda

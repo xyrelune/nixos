@@ -1477,6 +1477,7 @@ The default hosts structure goes as follows
         pyright
         texliveFull
         lsd
+        gcc
       ];
     });
     perSystem = {
@@ -1690,9 +1691,11 @@ The default hosts structure goes as follows
     :config
     (require 'ob-python)
     (require 'ob-R)
+    (require 'ob-C)
     (org-babel-do-load-languages
      'org-babel-load-languages
      '((python . t)
+       (C . t)
        (R . t))))
      
   ;; org-agenda
@@ -2281,7 +2284,7 @@ The default hosts structure goes as follows
 
       # Containers
       virtualisation.oci-containers.containers."multi-scrobbler" = {
-          image = "foxxmd/multi-scrobbler:latest";
+          image = "docker.io/foxxmd/multi-scrobbler:latest";
           environment = {
           "BASE_URL" = "http://192.168.0.122:9078";
           "PGID" = "100";

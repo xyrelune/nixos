@@ -35,7 +35,7 @@
 
     # Containers
     virtualisation.oci-containers.containers."multi-scrobbler" = {
-        image = "foxxmd/multi-scrobbler:latest";
+        image = "docker.io/foxxmd/multi-scrobbler:latest";
         environment = {
         "BASE_URL" = "http://192.168.0.122:9078";
         "PGID" = "100";
