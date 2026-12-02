@@ -48,7 +48,7 @@ I also use flakes as a way to import my non-flake files and use it to import fil
       xwayland-satellite-unscaled.url = "github:Supreeeme/xwayland-satellite?ref=unscaled-dpi";
       copyparty.url = "github:9001/copyparty";
       nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-
+      
       secrets = {
         url = "git+ssh://git@github.com/xyrelune/nix-secrets?ref=main&shallow=1";
         flake = false;
@@ -231,8 +231,8 @@ The default hosts structure goes as follows
       ];
       boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
       #boot.kernelPackages = pkgs.linuxPackages_zen;
-      nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
-      nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
+      # nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
+      # nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ]
       
       networking.hostName = "laptop";
 
@@ -296,12 +296,22 @@ The default hosts structure goes as follows
           })
           kdePackages.okular
           lsd
-
+          waydroid-helper 
+          
           inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
+         
           inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myAlacritty
         ];
       };
 
+      virtualisation.waydroid.enable = true;
+      # Newer kernel versions may need
+      virtualisation.waydroid.package = pkgs.waydroid-nftables;
+      security.polkit = {
+        enable = true;
+        enablePkexecWrapper = true;
+      }; 
+      
       environment.sessionVariables = {
         TERM = "xterm-256color";
         SSH_AUTH_SOCK="/home/kin/.bitwarden-ssh-agent.sock";
@@ -449,6 +459,7 @@ The default hosts structure goes as follows
                 keys = [
                   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqwo+dVBZ/0ViHWWZzjsZdCWwrMZ0QnUo544HBKQnJb vaultwarden"
                   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxVlxVFijFN9F++pFEZ2inr1luv21zsg/tKCdmeUnys u0_a433@localhost"
+                  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAwOPAo/notPS5MuVByGErX+z3u8E2DurdDWtIDWlex+ kin@VM-82e85f01-2934-46c8-9e14-14bf8557c4a5"
                 ];
               };
             };
@@ -1452,7 +1463,17 @@ The default hosts structure goes as follows
       };
       users.users.kin.packages = with pkgs; [
         nixd
-        python314
+        (python3.withPackages ( ps: with ps; [
+          numpy
+          pandas
+          scipy
+          statsmodels
+        ]))
+        (rWrapper.override {
+          packages = with rPackages; [
+            BSDA
+          ];
+        })
         pyright
         texliveFull
         lsd
@@ -1502,6 +1523,7 @@ The default hosts structure goes as follows
           ]))
           sops
           empv
+          ess
         ];
       };
     };
@@ -1557,29 +1579,10 @@ The default hosts structure goes as follows
   (electric-indent-mode 1)
   (add-hook 'org-mode-hook #'org-indent-mode)
 
-  ;; Transparency 
-  ;; (add-to-list 'default-frame-alist '(alpha-background . 60))
-
-  ;; Custom Fonts for org mode
-  ;;(add-hook 'org-mode-hook 'variable-pitch-mode)
-  ;;(custom-theme-set-faces
-  ;; 'user
-  ;; '(variable-pitch ((t (:family "Noto Sans" :height 110))))
-  ;; '(fixed-pitch ((t (:family "JetBrainsMono Nerd Font Mono" :height 110))))
-  ;; '(org-table ((t (:inherit fixed-pitch))))
-  ;; '(org-code ((t (:inherit fixed-pitch))))
-  ;; '(org-block ((t (:inherit fixed-pitch)))))
-
-  ;; Base16 Theme
-  ;;(use-package base16-theme
-  ;;  :config
-  ;;  (load-theme 'base16-tokyo-night-terminal-dark t))
-  ;; (load-theme 'gruvbox-dark-soft t)
-
-  ;; Vterm Fish
-  ;;  (use-package vterm
-  ;;    :config
-  ;;    (setq vterm-shell (executable-find "fish")))
+  ;; Term Mode Changes
+  (add-hook 'vterm-mode-hook
+            (lambda ()
+              (display-line-numbers-mode -1)))
 
   ;; EMPV
   (use-package empv)
@@ -1681,6 +1684,17 @@ The default hosts structure goes as follows
   (use-package rainbow-mode
     :hook (after-change-major-mode . rainbow-mode))
 
+  ;; org
+  (use-package org
+    :ensure nil
+    :config
+    (require 'ob-python)
+    (require 'ob-R)
+    (org-babel-do-load-languages
+     'org-babel-load-languages
+     '((python . t)
+       (R . t))))
+     
   ;; org-agenda
   (use-package org
     :init
@@ -2940,6 +2954,7 @@ This uses a config generated for wireguard servers running at my home.
          useUserPackages = true;
          backupFileExtension = "backup";
 
+         
          users.kin = {
           home = {
             username = "kin";
@@ -2964,6 +2979,9 @@ This uses a config generated for wireguard servers running at my home.
               name = "Lato";
               size = 12;
             };
+          };
+          services.hyprpolkitagent = {
+            enable = true;
           };
           qt = {
             enable = true;

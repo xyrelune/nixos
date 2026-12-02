@@ -19,7 +19,17 @@
     };
     users.users.kin.packages = with pkgs; [
       nixd
-      python314
+      (python3.withPackages ( ps: with ps; [
+        numpy
+        pandas
+        scipy
+        statsmodels
+      ]))
+      (rWrapper.override {
+        packages = with rPackages; [
+          BSDA
+        ];
+      })
       pyright
       texliveFull
       lsd
@@ -77,29 +87,10 @@
         (electric-indent-mode 1)
         (add-hook 'org-mode-hook #'org-indent-mode)
         
-        ;; Transparency 
-        ;; (add-to-list 'default-frame-alist '(alpha-background . 60))
-        
-        ;; Custom Fonts for org mode
-        ;;(add-hook 'org-mode-hook 'variable-pitch-mode)
-        ;;(custom-theme-set-faces
-        ;; 'user
-        ;; '(variable-pitch ((t (:family "Noto Sans" :height 110))))
-        ;; '(fixed-pitch ((t (:family "JetBrainsMono Nerd Font Mono" :height 110))))
-        ;; '(org-table ((t (:inherit fixed-pitch))))
-        ;; '(org-code ((t (:inherit fixed-pitch))))
-        ;; '(org-block ((t (:inherit fixed-pitch)))))
-        
-        ;; Base16 Theme
-        ;;(use-package base16-theme
-        ;;  :config
-        ;;  (load-theme 'base16-tokyo-night-terminal-dark t))
-        ;; (load-theme 'gruvbox-dark-soft t)
-        
-        ;; Vterm Fish
-        ;;  (use-package vterm
-        ;;    :config
-        ;;    (setq vterm-shell (executable-find "fish")))
+        ;; Term Mode Changes
+        (add-hook 'vterm-mode-hook
+                  (lambda ()
+                    (display-line-numbers-mode -1)))
         
         ;; EMPV
         (use-package empv)
@@ -201,6 +192,17 @@
         (use-package rainbow-mode
           :hook (after-change-major-mode . rainbow-mode))
         
+        ;; org
+        (use-package org
+          :ensure nil
+          :config
+          (require 'ob-python)
+          (require 'ob-R)
+          (org-babel-do-load-languages
+           'org-babel-load-languages
+           '((python . t)
+             (R . t))))
+           
         ;; org-agenda
         (use-package org
           :init
@@ -240,6 +242,7 @@
         ]))
         sops
         empv
+        ess
       ];
     };
   };

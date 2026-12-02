@@ -16,6 +16,7 @@
        useUserPackages = true;
        backupFileExtension = "backup";
 
+       
        users.kin = {
         home = {
           username = "kin";
@@ -40,6 +41,9 @@
             name = "Lato";
             size = 12;
           };
+        };
+        services.hyprpolkitagent = {
+          enable = true;
         };
         qt = {
           enable = true;

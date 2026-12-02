@@ -63,8 +63,8 @@
     ];
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
     #boot.kernelPackages = pkgs.linuxPackages_zen;
-    nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
-    nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
+    # nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
+    # nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ]
     
     networking.hostName = "laptop";
 
@@ -128,12 +128,22 @@
         })
         kdePackages.okular
         lsd
-
+        waydroid-helper 
+        
         inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
+       
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.myAlacritty
       ];
     };
 
+    virtualisation.waydroid.enable = true;
+    # Newer kernel versions may need
+    virtualisation.waydroid.package = pkgs.waydroid-nftables;
+    security.polkit = {
+      enable = true;
+      enablePkexecWrapper = true;
+    }; 
+    
     environment.sessionVariables = {
       TERM = "xterm-256color";
       SSH_AUTH_SOCK="/home/kin/.bitwarden-ssh-agent.sock";
