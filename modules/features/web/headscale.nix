@@ -23,5 +23,8 @@
         };
       };
     };
+    services.tailscale = {
+      enable = true;
+    };
   };
 }
