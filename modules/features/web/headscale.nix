@@ -33,6 +33,7 @@
             region_id = 999;
             stun_listen_addr = "0.0.0.0:3478";
             verify_clients = true;
+            ipv4 = "49.207.176.214";
           };
         };
       };
