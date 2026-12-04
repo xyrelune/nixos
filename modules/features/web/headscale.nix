@@ -18,6 +18,7 @@
           "fd7a:115c:a1e0::/48"
         ];
         dns = {
+          override_local_dns = false;
           magic_dns = false;
         };
       };
