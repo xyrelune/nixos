@@ -30,6 +30,7 @@
     };
     services.tailscale = {
       enable = true;
+      useRoutingFeatures = true;
     };
   };
 }

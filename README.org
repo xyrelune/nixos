@@ -4257,6 +4257,7 @@ The main peers would be:
       };
       services.tailscale = {
         enable = true;
+        useRoutingFeatures = true;
       };
     };
   }
