@@ -18,8 +18,13 @@
           "fd7a:115c:a1e0::/48"
         ];
         dns = {
-          override_local_dns = false;
-          magic_dns = false;
+          magic_dns = true;
+          base_domain = "headnet.peanutbutter.quest";
+          nameservers = {
+            global = [
+              "9.9.9.9"
+            ];
+          };
         };
       };
     };
