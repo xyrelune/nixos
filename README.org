@@ -364,6 +364,10 @@ The default hosts structure goes as follows
       networking.wireless.enable = false;
       networking.wireless.iwd.enable = true;
       networking.networkmanager.wifi.backend = "iwd";
+
+      services.tailscale = {
+        enable = true;
+      };
       
       systemd.services.systemd-rfkill.enable = false;
       systemd.sockets.systemd-rfkill.enable = false;
@@ -4251,6 +4255,15 @@ The main peers would be:
               global = [
                 "9.9.9.9"
               ];
+            };
+          };
+          derp = {
+            urls = [];
+            server = {
+              enabled = true;
+              region_id = 999;
+              stun_listen_addr = "0.0.0.0:3478";
+              verify_clients = true;
             };
           };
         };

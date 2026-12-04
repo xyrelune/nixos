@@ -26,6 +26,15 @@
             ];
           };
         };
+        derp = {
+          urls = [];
+          server = {
+            enabled = true;
+            region_id = 999;
+            stun_listen_addr = "0.0.0.0:3478";
+            verify_clients = true;
+          };
+        };
       };
     };
     services.tailscale = {
