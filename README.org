@@ -4255,6 +4255,11 @@ The main peers would be:
               global = [
                 "9.9.9.9"
               ];
+              split = {
+                "server.org" = [
+                  "192.168.0.1"
+                ];
+              };
             };
           };
           derp = {
