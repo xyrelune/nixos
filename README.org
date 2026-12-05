@@ -462,7 +462,6 @@ The default hosts structure goes as follows
                 keys = [
                   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEqwo+dVBZ/0ViHWWZzjsZdCWwrMZ0QnUo544HBKQnJb vaultwarden"
                   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxVlxVFijFN9F++pFEZ2inr1luv21zsg/tKCdmeUnys u0_a433@localhost"
-                  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAwOPAo/notPS5MuVByGErX+z3u8E2DurdDWtIDWlex+ kin@VM-82e85f01-2934-46c8-9e14-14bf8557c4a5"
                   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID/7WjVkk+kwkriApZXtZShpLXh5H7LjinboZTe6pV4t u0_a132@waydroid"
                 ];
               };
@@ -4260,8 +4259,9 @@ The main peers would be:
             server = {
               enabled = true;
               region_id = 999;
-              stun_listen_addr = "0.0.0.0:3478";
+              stun_listen_addr = "49.207.176.214:3478";
               verify_clients = true;
+              ipv4 = "49.207.176.214";
             };
           };
         };
@@ -4277,8 +4277,22 @@ The main peers would be:
     flake.nixosModules.tailscale = {
       services.tailscale = {
         enable = true;
-        useRoutingFeatures = "server";
+        useRoutingFeatures = "both";
       };
+      services.tailscale.interfaceName = "userspace-networking"; # Tailscale Exit Nodes expect a powerful modern CPU, this could hammer your CPU with enough traffic!
+      services.networkd-dispatcher = {
+        enable = true;
+        rules."50-tailscale" = {
+          onState = ["routable"];
+          script = ''
+          "NETDEV="$(ip -o route get 8.8.8.8 | cut -f 5 -d " ")" "${pkgs.ethtool}/sbin/ethtool" -K "$NETDEV" rx-udp-gro-forwarding on rx-gro-list off"
+        '';
+        };
+      };
+      environment.systemPackages = with pkgs; [
+        ethtool
+        networkd-dispatcher
+      ];
     };
   }
 #+end_src
