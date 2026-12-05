@@ -4275,6 +4275,9 @@ The main peers would be:
     ...
   }: {
     flake.nixosModules.tailscale = {
+      pkgs,
+      ...
+    }: {
       services.tailscale = {
         enable = true;
         useRoutingFeatures = "both";
