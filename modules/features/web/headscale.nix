@@ -19,7 +19,7 @@
         ];
         dns = {
           magic_dns = true;
-          base_domain = "headnet.peanutbutter.quest";
+          base_domain = "hn.cx";
           nameservers = {
             global = [
               "9.9.9.9"
