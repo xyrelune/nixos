@@ -2062,8 +2062,8 @@ The default hosts structure goes as follows
           pipewire = {
             "65-hires-audio.conf" = {
               "context.properties" = {
-                "default.clock.rate" = "44100";
-                "default.clock.allowed.rates" = [ "44100" ];
+                "default.clock.rate" = "48000";
+                "default.clock.allowed.rates" = [ "48000" ];
                 "default.clock.quantum" = "1024";
                 "default.clock.max-quantum" = "8192";
                 "default.clock.min-quantum" = "32";
@@ -4274,6 +4274,21 @@ The main peers would be:
           };
         };
       };
+      services.tailscale = {
+        enable = true;
+        useRoutingFeatures = "server";
+      };
+    };
+  }
+#+end_src
+*** Tailscale
+#+begin_src nix :tangle modules/features/web/tailscale.nix
+  {
+    self,
+    inputs,
+    ...
+  }: {
+    flake.nixosModules.tailscale = {
       services.tailscale = {
         enable = true;
         useRoutingFeatures = "server";
