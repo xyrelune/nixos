@@ -27,7 +27,8 @@
       self.nixosModules.home
       self.nixosModules.fish
       self.nixosModules.zsh
-      
+      self.nixosModules.tailscale
+
       inputs.sops-nix.nixosModules.sops
     ];
 
@@ -196,10 +197,6 @@
     networking.wireless.enable = false;
     networking.wireless.iwd.enable = true;
     networking.networkmanager.wifi.backend = "iwd";
-
-    services.tailscale = {
-      enable = true;
-    };
     
     systemd.services.systemd-rfkill.enable = false;
     systemd.sockets.systemd-rfkill.enable = false;
