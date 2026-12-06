@@ -27,7 +27,7 @@
       self.nixosModules.home
       self.nixosModules.fish
       self.nixosModules.zsh
-      self.nixosModules.tailscale
+      # self.nixosModules.tailscale
 
       inputs.sops-nix.nixosModules.sops
     ];
@@ -129,7 +129,10 @@
         })
         kdePackages.okular
         lsd
-        waydroid-helper 
+        waydroid-helper
+        mullvad
+        mullvad-vpn
+        mullvad-browser
         
         inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
        

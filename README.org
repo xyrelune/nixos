@@ -195,7 +195,7 @@ The default hosts structure goes as follows
         self.nixosModules.home
         self.nixosModules.fish
         self.nixosModules.zsh
-        self.nixosModules.tailscale
+        # self.nixosModules.tailscale
 
         inputs.sops-nix.nixosModules.sops
       ];
@@ -297,7 +297,10 @@ The default hosts structure goes as follows
           })
           kdePackages.okular
           lsd
-          waydroid-helper 
+          waydroid-helper
+          mullvad
+          mullvad-vpn
+          mullvad-browser
           
           inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
          
@@ -425,8 +428,8 @@ The default hosts structure goes as follows
         self.nixosModules.radicale
         self.nixosModules.navidrome
         self.nixosModules.thelounge
-        self.nixosModules.headscale
-        self.nixosModules.tailscale
+        # self.nixosModules.headscale
+        # self.nixosModules.tailscale
         #self.nixosModules.ollama
 
         #self.nixosModules.komga
