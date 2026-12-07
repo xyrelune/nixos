@@ -301,6 +301,7 @@ The default hosts structure goes as follows
           mullvad
           mullvad-vpn
           mullvad-browser
+          rclone
           
           inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
          
