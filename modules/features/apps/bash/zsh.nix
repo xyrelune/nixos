@@ -37,7 +37,6 @@
         la = "${lib.getExe pkgs.lsd} -a";
         lla = "${lib.getExe pkgs.lsd} -la";
         lt = "${lib.getExe pkgs.lsd} --tree";
-        server_rebuild = "nixos-rebuild switch --flake ~/nixos#server --target-host kin@server.lan --build-host kin@server.lan --sudo --ask-sudo-password";
       };
       zshrc.content = ''
         export TERM=xterm-256color

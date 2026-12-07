@@ -820,6 +820,7 @@ The default hosts structure goes as follows
           ];
           binds = {
             "Mod+Return".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
+            "Mod+T".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
             "Mod+D".spawn-sh = "${self.packages.${pkgs.stdenv.hostPlatform.system}.myRofi}/bin/rofi -show drun";
             "Mod+B".spawn-sh = "helium";
             "Mod+U".spawn-sh = "emacsclient -c";
@@ -985,7 +986,6 @@ The default hosts structure goes as follows
           la = "${lib.getExe pkgs.lsd} -a";
           lla = "${lib.getExe pkgs.lsd} -la";
           lt = "${lib.getExe pkgs.lsd} --tree";
-          server_rebuild = "nixos-rebuild switch --flake ~/nixos#server --target-host kin@server.lan --build-host kin@server.lan --sudo --ask-sudo-password";
         };
         zshrc.content = ''
           export TERM=xterm-256color
@@ -1648,19 +1648,13 @@ The default hosts structure goes as follows
   (make-directory (file-name-directory eshell-aliases-file) t)
   (with-temp-file eshell-aliases-file
      (insert "alias nrs sudo nixos-rebuild switch --flake ~/nixos#''${hostname}\n"
-             "alias server_rebuild nixos-rebuild switch --flake ~/nixos#server --target-host kin@server.lan --build-host kin@server.lan --sudo --ask-sudo-password\n"
+             "alias server_rebuild nixos-rebuild switch --flake ~/nixos#server --target-host kin@peanutbutter.quest --build-host kin@peanutbutter.quest --sudo --ask-sudo-password\n"
              "alias l lsd -l\n"
              "alias la lsd -a\n"
              "alias lla lsd -la\n"
              "alias lt lsd --tree\n"
              "alias vpn53_start sudo systemctl start wg-quick-lenovo.service\n"
              "alias vpn53_stop sudo systemctl stop wg-quick-lenovo.service\n" ))
-
-  ;; Org mode evil next line
-  ;; (with-eval-after-load 'org
-  ;;   (evil-define-key 'normal org-mode-map
-  ;;     (kbd "gj") #'evil-next-visual-line
-  ;;     (kbd "gk") #'evil-previous-visual-line))
 
   ;; org-autolist
   (use-package org-autolist
@@ -1989,47 +1983,6 @@ The default hosts structure goes as follows
               white = "#928374";
             };
           };
-        };
-      };
-    };
-  }
-#+end_src
-*** Fish
-#+begin_src nix :tangle modules/features/apps/fish.nix
-  {
-    self,
-    inputs,
-    moduleWithSystem,
-    ...
-  }: {
-    flake.nixosModules.fish = moduleWithSystem ({
-      lib,
-      pkgs,
-      self',
-      ...
-    }: {
-      programs.fish = {
-        enable = true;
-        package = self'.packages.myFish;
-      };
-    });
-    perSystem = {
-      lib,
-      pkgs,
-      ...
-    }: {
-      packages.myFish = inputs.wrapper-modules.wrappers.fish.wrap {
-        inherit pkgs;
-        abbreviations = {
-          nrs = "sudo nixos-rebuild switch --flake /home/kin/nixos#laptop";
-          y = "yazi";
-          l = "${lib.getExe pkgs.lsd} -l";
-          la = "${lib.getExe pkgs.lsd} -a";
-          lla = "${lib.getExe pkgs.lsd} -la";
-          lt = "${lib.getExe pkgs.lsd} --tree";
-          vpn53_start = "sudo systemctl start wg-quick-lenovo.service";
-          vpn53_stop = "sudo systemctl stop wg-quick-lenovo.service"; 
-          server_rebuild = "nixos-rebuild switch --flake ~/nixos#server --target-host kin@server.lan --build-host kin@server.lan --sudo --ask-sudo-password";
         };
       };
     };
@@ -4288,4 +4241,21 @@ The main peers would be:
       };
     };
   }
+#+end_src
+*** Koito
+#+begin_src nix :tangle modules/web/features/koito.nix
+  {
+    self,
+    inputs,
+    ...
+  }: {
+    flake.nixosModules.koito = {
+      sops.secrets = {
+        "koito/environmentFile" = {};
+      }
+      services.koito = {
+        enable = true;
+        environmenFile = config.sops.secrets."koito/environmentFile".path;
+        environment.KOITO_BIND_ADDR = "0.0.0.0";
+      };
 #+end_src

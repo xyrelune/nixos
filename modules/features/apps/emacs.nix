@@ -149,19 +149,13 @@
         (make-directory (file-name-directory eshell-aliases-file) t)
         (with-temp-file eshell-aliases-file
            (insert "alias nrs sudo nixos-rebuild switch --flake ~/nixos#''${hostname}\n"
-                   "alias server_rebuild nixos-rebuild switch --flake ~/nixos#server --target-host kin@server.lan --build-host kin@server.lan --sudo --ask-sudo-password\n"
+                   "alias server_rebuild nixos-rebuild switch --flake ~/nixos#server --target-host kin@peanutbutter.quest --build-host kin@peanutbutter.quest --sudo --ask-sudo-password\n"
                    "alias l lsd -l\n"
                    "alias la lsd -a\n"
                    "alias lla lsd -la\n"
                    "alias lt lsd --tree\n"
                    "alias vpn53_start sudo systemctl start wg-quick-lenovo.service\n"
                    "alias vpn53_stop sudo systemctl stop wg-quick-lenovo.service\n" ))
-        
-        ;; Org mode evil next line
-        ;; (with-eval-after-load 'org
-        ;;   (evil-define-key 'normal org-mode-map
-        ;;     (kbd "gj") #'evil-next-visual-line
-        ;;     (kbd "gk") #'evil-previous-visual-line))
         
         ;; org-autolist
         (use-package org-autolist
