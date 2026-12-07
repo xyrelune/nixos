@@ -35,6 +35,7 @@
       self.nixosModules.radicale
       self.nixosModules.navidrome
       self.nixosModules.thelounge
+      self.nixosModules.koito
       # self.nixosModules.headscale
       # self.nixosModules.tailscale
       #self.nixosModules.ollama

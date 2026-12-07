@@ -429,6 +429,7 @@ The default hosts structure goes as follows
         self.nixosModules.radicale
         self.nixosModules.navidrome
         self.nixosModules.thelounge
+        self.nixosModules.koito
         # self.nixosModules.headscale
         # self.nixosModules.tailscale
         #self.nixosModules.ollama
@@ -4258,4 +4259,6 @@ The main peers would be:
         environmenFile = config.sops.secrets."koito/environmentFile".path;
         environment.KOITO_BIND_ADDR = "0.0.0.0";
       };
+    };
+  }
 #+end_src

@@ -12,3 +12,5 @@
       environmenFile = config.sops.secrets."koito/environmentFile".path;
       environment.KOITO_BIND_ADDR = "0.0.0.0";
     };
+  };
+}
