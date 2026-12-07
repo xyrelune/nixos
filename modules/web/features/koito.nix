@@ -4,6 +4,9 @@
   ...
 }: {
   flake.nixosModules.koito = {
+    config,
+    ...
+  }: {        
     sops.secrets = {
       "koito/environmentFile" = {};
     };

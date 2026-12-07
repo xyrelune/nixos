@@ -4251,6 +4251,9 @@ The main peers would be:
     ...
   }: {
     flake.nixosModules.koito = {
+      config,
+      ...
+    }: {        
       sops.secrets = {
         "koito/environmentFile" = {};
       };
