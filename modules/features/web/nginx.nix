@@ -46,6 +46,13 @@
             proxyPass = "http://127.0.0.1:4533";
           };
         };
+        "koito.peanutbutter.quest" = {
+          forceSSL = true;
+          enableACME = true;
+          locations."/" = {
+            proxyPass = "http://127.0.0.1:4110";
+          };
+        };
         "pdf.peanutbutter.quest" = {
           forceSSL = true;
           enableACME = true;
