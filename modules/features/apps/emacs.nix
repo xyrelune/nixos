@@ -17,23 +17,6 @@
       defaultEditor = true;
       startWithGraphical = true;
     };
-    users.users.kin.packages = with pkgs; [
-      (python3.withPackages ( ps: with ps; [
-        numpy
-        pandas
-        scipy
-        statsmodels
-      ]))
-      (rWrapper.override {
-        packages = with rPackages; [
-          BSDA
-        ];
-      })
-      pyright
-      texliveFull
-      lsd
-      gcc
-    ];
   });
   perSystem = {
     pkgs,
@@ -209,6 +192,23 @@
           :bind
           (("C-x a" . org-agenda)))
       '';
+      runtimePkgs = with pkgs; [
+        (python3.withPackages ( ps: with ps; [
+          numpy
+          pandas
+          scipy
+          statsmodels
+        ]))
+        (rWrapper.override {
+          packages = with rPackages; [
+            BSDA
+          ];
+        })
+        pyright
+        texliveFull
+        lsd
+        gcc
+      ];
       emacsPackages = epkgs: with epkgs; [
         #evil
         #evil-collection

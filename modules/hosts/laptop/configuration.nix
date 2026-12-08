@@ -25,7 +25,7 @@
       self.nixosModules.wg-quick
       self.nixosModules.emacs
       self.nixosModules.home
-      self.nixosModules.fish
+      #self.nixosModules.fish
       self.nixosModules.zsh
       # self.nixosModules.tailscale
 

@@ -193,7 +193,7 @@ The default hosts structure goes as follows
         self.nixosModules.wg-quick
         self.nixosModules.emacs
         self.nixosModules.home
-        self.nixosModules.fish
+        #self.nixosModules.fish
         self.nixosModules.zsh
         # self.nixosModules.tailscale
 
@@ -1472,23 +1472,6 @@ The default hosts structure goes as follows
         defaultEditor = true;
         startWithGraphical = true;
       };
-      users.users.kin.packages = with pkgs; [
-        (python3.withPackages ( ps: with ps; [
-          numpy
-          pandas
-          scipy
-          statsmodels
-        ]))
-        (rWrapper.override {
-          packages = with rPackages; [
-            BSDA
-          ];
-        })
-        pyright
-        texliveFull
-        lsd
-        gcc
-      ];
     });
     perSystem = {
       pkgs,
@@ -1505,6 +1488,23 @@ The default hosts structure goes as follows
         configFile = ''
           <<emacs-init-el>>
         '';
+        runtimePkgs = with pkgs; [
+          (python3.withPackages ( ps: with ps; [
+            numpy
+            pandas
+            scipy
+            statsmodels
+          ]))
+          (rWrapper.override {
+            packages = with rPackages; [
+              BSDA
+            ];
+          })
+          pyright
+          texliveFull
+          lsd
+          gcc
+        ];
         emacsPackages = epkgs: with epkgs; [
           #evil
           #evil-collection
@@ -2020,8 +2020,8 @@ The default hosts structure goes as follows
           pipewire = {
             "65-hires-audio.conf" = {
               "context.properties" = {
-                "default.clock.rate" = "48000";
-                "default.clock.allowed.rates" = [ "48000" ];
+                "default.clock.rate" = "44100";
+                "default.clock.allowed.rates" = [ "44100" ];
                 "default.clock.quantum" = "1024";
                 "default.clock.max-quantum" = "8192";
                 "default.clock.min-quantum" = "32";
@@ -4334,30 +4334,4 @@ The main peers would be:
       };
     };
   }
-#+end_src
-*** 3proxy
-#+begin_src nix :tangle modules/features/web/3proxy.nix
-  {
-    self,
-    inputs,
-    moduleWithSystem,
-    ...
-  }: {
-    flake.nixosModules.3proxy = {
-      config,
-      ...
-    }: {
-      
-#+end_src
-*** Secrets
-#+begin_src nix :tangle modules/features/web/secrets.nix
-  {
-    ...
-  }: {
-    flakes.nixosModules.templates = {
-      config,
-      ...
-    }: {
-      sops.secrets = {
-        
 #+end_src
