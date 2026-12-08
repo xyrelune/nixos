@@ -134,6 +134,7 @@
         mullvad-vpn
         mullvad-browser
         rclone
+        sone
         
         inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
        

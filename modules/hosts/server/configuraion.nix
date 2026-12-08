@@ -36,6 +36,8 @@
       self.nixosModules.navidrome
       self.nixosModules.thelounge
       self.nixosModules.koito
+      # self.nixosModules.tinyproxy
+      # self.nixosModules.tinyproxysecrets
       # self.nixosModules.headscale
       # self.nixosModules.tailscale
       #self.nixosModules.ollama

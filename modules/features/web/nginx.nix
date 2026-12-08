@@ -53,6 +53,13 @@
             proxyPass = "http://127.0.0.1:4110";
           };
         };
+        "proxy.peanutbutter.quest" = {
+          forceSSL = true;
+          enableACME = true;
+          locations."/" = {
+            proxyPass = "http://127.0.0.1:8833";
+          };
+        };
         "pdf.peanutbutter.quest" = {
           forceSSL = true;
           enableACME = true;

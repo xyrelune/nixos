@@ -302,6 +302,7 @@ The default hosts structure goes as follows
           mullvad-vpn
           mullvad-browser
           rclone
+          sone
           
           inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
          
@@ -430,6 +431,8 @@ The default hosts structure goes as follows
         self.nixosModules.navidrome
         self.nixosModules.thelounge
         self.nixosModules.koito
+        # self.nixosModules.tinyproxy
+        # self.nixosModules.tinyproxysecrets
         # self.nixosModules.headscale
         # self.nixosModules.tailscale
         #self.nixosModules.ollama
@@ -820,10 +823,10 @@ The default hosts structure goes as follows
             }
           ];
           binds = {
-            "Mod+Return".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
-            "Mod+T".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
+            "Mod+T".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
+            "Mod+Return".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
             "Mod+D".spawn-sh = "${self.packages.${pkgs.stdenv.hostPlatform.system}.myRofi}/bin/rofi -show drun";
-            "Mod+B".spawn-sh = "helium";
+            "Mod+B".spawn-sh = "librewolf";
             "Mod+U".spawn-sh = "emacsclient -c";
             "Mod+P".spawn-sh = "spotify";
 
@@ -3122,6 +3125,13 @@ By not doing the above nginx will fail which can be parsed using the ~journalctl
               proxyPass = "http://127.0.0.1:4110";
             };
           };
+          "proxy.peanutbutter.quest" = {
+            forceSSL = true;
+            enableACME = true;
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:8833";
+            };
+          };
           "pdf.peanutbutter.quest" = {
             forceSSL = true;
             enableACME = true;
@@ -4271,4 +4281,83 @@ The main peers would be:
       };
     };
   }
+#+end_src
+*** Tinyproxy
+#+begin_src nix :tangle modules/features/web/tinyproxy.nix
+  {
+    self,
+    inputs,
+    moduleWithSystem,
+    ...
+  }: {
+    flake.nixosModules.tinyproxysecrets = {
+      config,
+      ...
+    }: {
+      sops.secrets = {
+        "tinyproxy/server/password" = {
+          owner = "tinyproxy";
+          group = "tinyproxy";
+        };
+      };
+      sops.templates."tinyproxy/server.conf" = {
+        content = ''
+          Port 8833
+          BasicAuth kin ${config.sops.placeholder."tinyproxy/server/password"}
+        '';
+        owner = "tinyproxy";
+        group = "tinyproxy";
+      };
+    };
+    flake.nixosModules.tinyproxy = moduleWithSystem ({
+      self',
+      ...
+    }: {
+      services.tinyproxy = {
+        enable = true;
+        package = self'.packages.tinyproxy;
+      };
+    });
+    perSystem = {
+      config,
+      pkgs,
+      ...
+    }: {
+      packages = {
+        tinyproxy = inputs.wrapper-modules.lib.wrapPackage {
+          inherit pkgs;
+          package = pkgs.tinyproxy;
+          flags = {
+            "-c" = "/run/secrets/rendered/tinyproxy/secret.conf";
+          };
+        };
+      };
+    };
+  }
+#+end_src
+*** 3proxy
+#+begin_src nix :tangle modules/features/web/3proxy.nix
+  {
+    self,
+    inputs,
+    moduleWithSystem,
+    ...
+  }: {
+    flake.nixosModules.3proxy = {
+      config,
+      ...
+    }: {
+      
+#+end_src
+*** Secrets
+#+begin_src nix :tangle modules/features/web/secrets.nix
+  {
+    ...
+  }: {
+    flakes.nixosModules.templates = {
+      config,
+      ...
+    }: {
+      sops.secrets = {
+        
 #+end_src
