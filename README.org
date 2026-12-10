@@ -45,7 +45,7 @@ I also use flakes as a way to import my non-flake files and use it to import fil
       import-tree.url = "github:vic/import-tree";
       wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
       prismlauncher.url = "github:PrismLauncher/PrismLauncher?ref=release-9.x";
-      xwayland-satellite-unscaled.url = "github:Supreeeme/xwayland-satellite?ref=unscaled-dpi";
+      xwayland-satellite-unscaled.url = "github:Supreeeme/xwayland-satellite?ref=main";
       copyparty.url = "github:9001/copyparty";
       nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
       
@@ -347,7 +347,7 @@ The default hosts structure goes as follows
           #mullvad
           #mullvad-vpn
           
-          inputs.xwayland-satellite-unscaled.packages.${pkgs.system}.xwayland-satellite
+          #inputs.xwayland-satellite-unscaled.packages.${pkgs.system}.xwayland-satellite
         ];
       };
 
@@ -748,7 +748,7 @@ The default hosts structure goes as follows
             "eDP-1" = {
               # off = _: {};
               mode = "1920x1200@60.003";
-              scale = 1;
+              scale = 1.25;
               #position = _: {
               #  props = {
               #    x = 0;
@@ -1480,7 +1480,7 @@ The default hosts structure goes as follows
     }: {
       packages.myEmacs = inputs.wrapper-modules.wrappers.emacs.wrap {
         inherit pkgs;
-        #package = pkgs.emacs-pgtk;
+        package = pkgs.emacs-pgtk;
         userDirectory = "~/.emacs.d";
         earlyConfigFile = ''
           <<emacs-early-init-el>>        
@@ -1992,6 +1992,32 @@ The default hosts structure goes as follows
     };
   }
 #+end_src
+*** Qbittorrent
+#+begin_src nix :tangle modules/features/apps/qbit.nix
+  {
+    self,
+    inputs,
+    moduleWithSystem,
+    ...
+  }: {
+    perSystem = {
+      pkgs,
+      ...
+    }: {
+      packages = {
+        myQbittorrent = inputs.wrapper-modules.lib.wrapPackage {
+          inherit pkgs;
+          package = pkgs.qbittorrent-nox;
+          flags = {
+            "--confirm-legal-notice" = "";
+            "--webui-port=3535" = "";
+            "-d" = "";
+          };
+        };
+      };
+    };
+  }   
+#+end_src
 ** Audio
 *** Pipewire
 #+begin_src nix :tangle modules/features/audio/pipewire.nix 
@@ -2110,29 +2136,21 @@ The default hosts structure goes as follows
   {
     self,
     inputs,
+    moduleWithSystem,
     ...
   }: {
-    flake.nixosModules.customFonts = {
+    flake.nixosModules.customFonts = moduleWithSystem ({
+      self',
       pkgs,
       ...
     }: {
       fonts = {
         packages = [
           pkgs.nerd-fonts.iosevka
-          pkgs.nerd-fonts.jetbrains-mono
-          pkgs.nerd-fonts.roboto-mono
-          pkgs.nerd-fonts.symbols-only
-          pkgs.noto-fonts
-          pkgs.roboto
-          pkgs.inter
-          pkgs.ubuntu-sans
-          pkgs.nerd-fonts.ubuntu-mono
-          pkgs.corefonts
-          pkgs.vista-fonts
           pkgs.lato
-          self.packages.${pkgs.stdenv.hostPlatform.system}.san-francisco-pro
-          self.packages.${pkgs.stdenv.hostPlatform.system}.source-sans-pro
-          self.packages.${pkgs.stdenv.hostPlatform.system}.futura
+          self'.packages.san-francisco-pro
+          self'.packages.source-sans-pro
+          self'.packages.futura
         ];
         fontconfig = {
           enable = true;
@@ -2152,7 +2170,7 @@ The default hosts structure goes as follows
           };
         };
       };
-    };
+    });
     perSystem = {
       config,
       pkgs,

@@ -1,29 +1,21 @@
 {
   self,
   inputs,
+  moduleWithSystem,
   ...
 }: {
-  flake.nixosModules.customFonts = {
+  flake.nixosModules.customFonts = moduleWithSystem ({
+    self',
     pkgs,
     ...
   }: {
     fonts = {
       packages = [
         pkgs.nerd-fonts.iosevka
-        pkgs.nerd-fonts.jetbrains-mono
-        pkgs.nerd-fonts.roboto-mono
-        pkgs.nerd-fonts.symbols-only
-        pkgs.noto-fonts
-        pkgs.roboto
-        pkgs.inter
-        pkgs.ubuntu-sans
-        pkgs.nerd-fonts.ubuntu-mono
-        pkgs.corefonts
-        pkgs.vista-fonts
         pkgs.lato
-        self.packages.${pkgs.stdenv.hostPlatform.system}.san-francisco-pro
-        self.packages.${pkgs.stdenv.hostPlatform.system}.source-sans-pro
-        self.packages.${pkgs.stdenv.hostPlatform.system}.futura
+        self'.packages.san-francisco-pro
+        self'.packages.source-sans-pro
+        self'.packages.futura
       ];
       fontconfig = {
         enable = true;
@@ -43,7 +35,7 @@
         };
       };
     };
-  };
+  });
   perSystem = {
     config,
     pkgs,

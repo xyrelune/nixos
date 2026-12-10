@@ -5,7 +5,7 @@
     import-tree.url = "github:vic/import-tree";
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
     prismlauncher.url = "github:PrismLauncher/PrismLauncher?ref=release-9.x";
-    xwayland-satellite-unscaled.url = "github:Supreeeme/xwayland-satellite?ref=unscaled-dpi";
+    xwayland-satellite-unscaled.url = "github:Supreeeme/xwayland-satellite?ref=main";
     copyparty.url = "github:9001/copyparty";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
     

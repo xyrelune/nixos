@@ -25,7 +25,7 @@
   }: {
     packages.myEmacs = inputs.wrapper-modules.wrappers.emacs.wrap {
       inherit pkgs;
-      #package = pkgs.emacs-pgtk;
+      package = pkgs.emacs-pgtk;
       userDirectory = "~/.emacs.d";
       earlyConfigFile = ''
         ;;; early-init.el --- Early emacs configuration -*- lexical-binding: t; -*-
