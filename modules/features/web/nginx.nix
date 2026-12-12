@@ -10,10 +10,10 @@
     services.nginx = {
       enable = true;
      
-      recommendedGzipSettings = true;
-      recommendedProxySettings = true;
-      recommendedTlsSettings = true;
-      recommendedOptimisation = true;
+      # recommendedGzipSettings = true;
+      # recommendedProxySettings = true;
+      # recommendedTlsSettings = true;
+      # recommendedOptimisation = true;
 
       virtualHosts = {
         "vault.peanutbutter.quest" = {
