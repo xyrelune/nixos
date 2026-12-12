@@ -17,7 +17,7 @@
       self.nixosModules.nvf
       self.nixosModules.tmux
       self.nixosModules.nginx
-      self.nixosModules.searxng
+      # self.nixosModules.searxng
       self.nixosModules.qbittorrent
       self.nixosModules.vaultwarden
       self.nixosModules.miniflux

@@ -15,7 +15,6 @@
         flags = {
           "--confirm-legal-notice" = "";
           "--webui-port=3535" = "";
-          "-d" = "";
         };
       };
     };

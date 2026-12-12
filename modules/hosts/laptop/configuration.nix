@@ -62,8 +62,8 @@
       "root"
       "kin"
     ];
-    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
-    #boot.kernelPackages = pkgs.linuxPackages_zen;
+    # boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
+    boot.kernelPackages = pkgs.linuxPackages_latest;
     # nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
     # nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ]
     
@@ -127,6 +127,7 @@
           withOpenASAR = true;
           withVencord = true;
         })
+        webcord-vencord
         kdePackages.okular
         lsd
         waydroid-helper
@@ -135,6 +136,11 @@
         mullvad-browser
         rclone
         sone
+        brave-origin
+        # ladybird
+        (ungoogled-chromium.override {
+          enableWideVine = true;
+        })
         
         inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
        
@@ -179,7 +185,7 @@
         #mullvad
         #mullvad-vpn
         
-        #inputs.xwayland-satellite-unscaled.packages.${pkgs.system}.xwayland-satellite
+        #inputs.xwayland-satellite.packages.${pkgs.system}.xwayland-satellite
       ];
     };
 

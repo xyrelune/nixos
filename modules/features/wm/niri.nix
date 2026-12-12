@@ -19,6 +19,7 @@
     config,
     pkgs,
     lib,
+    self',
     ...
   }: let 
     wallspath = builtins.toString inputs.walls;
@@ -54,19 +55,19 @@
           };
         };
         layout = {
-          gaps = 0.5;
+          gaps = 4;
           center-focused-column = "never";
           focus-ring = {
             active-color = "#ebdbb2";
             inactive-color = "#665c54";
-            width = 0.5;
+            width = 2;
           };
         };
         outputs = {
           "eDP-1" = {
             # off = _: {};
             mode = "1920x1200@60.003";
-            scale = 1.25;
+            scale = 1;
             #position = _: {
             #  props = {
             #    x = 0;
@@ -143,8 +144,8 @@
         binds = {
           "Mod+T".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
           "Mod+Return".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
-          "Mod+D".spawn-sh = "${self.packages.${pkgs.stdenv.hostPlatform.system}.myRofi}/bin/rofi -show drun";
-          "Mod+B".spawn-sh = "librewolf";
+          "Mod+D".spawn-sh = "${self'.packages.myRofi}/bin/rofi -show drun";
+          "Mod+B".spawn-sh = "chromium";
           "Mod+U".spawn-sh = "emacsclient -c";
           "Mod+P".spawn-sh = "spotify";
 
@@ -238,8 +239,8 @@
         };
         spawn-sh-at-startup = [
           "${lib.getExe pkgs.swaybg} -i ${wallspath}/flowers.jpg"
-          "${self.packages.${pkgs.stdenv.hostPlatform.system}.myWaybar}/bin/waybar"
-          "${self.packages.${pkgs.stdenv.hostPlatform.system}.myMako}/bin/mako"
+          "${self'.packages.myWaybar}/bin/waybar"
+          "${self'.packages.myMako}/bin/mako"
         ];
       };
     };

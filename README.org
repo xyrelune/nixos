@@ -45,7 +45,7 @@ I also use flakes as a way to import my non-flake files and use it to import fil
       import-tree.url = "github:vic/import-tree";
       wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
       prismlauncher.url = "github:PrismLauncher/PrismLauncher?ref=release-9.x";
-      xwayland-satellite-unscaled.url = "github:Supreeeme/xwayland-satellite?ref=main";
+      xwayland-satellite.url = "github:Supreeeme/xwayland-satellite?ref=main";
       copyparty.url = "github:9001/copyparty";
       nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
       
@@ -230,8 +230,8 @@ The default hosts structure goes as follows
         "root"
         "kin"
       ];
-      boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
-      #boot.kernelPackages = pkgs.linuxPackages_zen;
+      # boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-x86_64-v3;
+      boot.kernelPackages = pkgs.linuxPackages_latest;
       # nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
       # nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ]
       
@@ -295,6 +295,7 @@ The default hosts structure goes as follows
             withOpenASAR = true;
             withVencord = true;
           })
+          webcord-vencord
           kdePackages.okular
           lsd
           waydroid-helper
@@ -303,6 +304,11 @@ The default hosts structure goes as follows
           mullvad-browser
           rclone
           sone
+          brave-origin
+          # ladybird
+          (ungoogled-chromium.override {
+            enableWideVine = true;
+          })
           
           inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
          
@@ -347,7 +353,7 @@ The default hosts structure goes as follows
           #mullvad
           #mullvad-vpn
           
-          #inputs.xwayland-satellite-unscaled.packages.${pkgs.system}.xwayland-satellite
+          #inputs.xwayland-satellite.packages.${pkgs.system}.xwayland-satellite
         ];
       };
 
@@ -412,7 +418,7 @@ The default hosts structure goes as follows
         self.nixosModules.nvf
         self.nixosModules.tmux
         self.nixosModules.nginx
-        self.nixosModules.searxng
+        # self.nixosModules.searxng
         self.nixosModules.qbittorrent
         self.nixosModules.vaultwarden
         self.nixosModules.miniflux
@@ -701,6 +707,7 @@ The default hosts structure goes as follows
       config,
       pkgs,
       lib,
+      self',
       ...
     }: let 
       wallspath = builtins.toString inputs.walls;
@@ -736,19 +743,19 @@ The default hosts structure goes as follows
             };
           };
           layout = {
-            gaps = 0.5;
+            gaps = 4;
             center-focused-column = "never";
             focus-ring = {
               active-color = "#ebdbb2";
               inactive-color = "#665c54";
-              width = 0.5;
+              width = 2;
             };
           };
           outputs = {
             "eDP-1" = {
               # off = _: {};
               mode = "1920x1200@60.003";
-              scale = 1.25;
+              scale = 1;
               #position = _: {
               #  props = {
               #    x = 0;
@@ -825,8 +832,8 @@ The default hosts structure goes as follows
           binds = {
             "Mod+T".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
             "Mod+Return".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
-            "Mod+D".spawn-sh = "${self.packages.${pkgs.stdenv.hostPlatform.system}.myRofi}/bin/rofi -show drun";
-            "Mod+B".spawn-sh = "librewolf";
+            "Mod+D".spawn-sh = "${self'.packages.myRofi}/bin/rofi -show drun";
+            "Mod+B".spawn-sh = "chromium";
             "Mod+U".spawn-sh = "emacsclient -c";
             "Mod+P".spawn-sh = "spotify";
 
@@ -920,8 +927,8 @@ The default hosts structure goes as follows
           };
           spawn-sh-at-startup = [
             "${lib.getExe pkgs.swaybg} -i ${wallspath}/flowers.jpg"
-            "${self.packages.${pkgs.stdenv.hostPlatform.system}.myWaybar}/bin/waybar"
-            "${self.packages.${pkgs.stdenv.hostPlatform.system}.myMako}/bin/mako"
+            "${self'.packages.myWaybar}/bin/waybar"
+            "${self'.packages.myMako}/bin/mako"
           ];
         };
       };
@@ -984,26 +991,54 @@ The default hosts structure goes as follows
       packages.zsh = inputs.wrapper-modules.wrappers.zsh.wrap {
         inherit pkgs;
         zshAliases = {
-          nrs = "sudo nixos-rebuild switch --flake /home/kin/nixos/#$(hostname)";
+          nrs = "nixos-rebuild switch --sudo --flake /home/kin/nixos/#$(hostname)";
           y = lib.getExe pkgs.yazi;
           ls = "${lib.getExe pkgs.lsd} -l";
           la = "${lib.getExe pkgs.lsd} -a";
           lla = "${lib.getExe pkgs.lsd} -la";
           lt = "${lib.getExe pkgs.lsd} --tree";
+          server_rebuild = "nixos-rebuild switch --flake ~/nixos#server --target-host kin@peanutbutter.quest --build-host kin@peanutbutter.quest --sudo --ask-sudo-password"; 
         };
         zshrc.content = ''
-          export TERM=xterm-256color
-          export SSH_AUTH_SOCK=/home/kin/.bitwarden-ssh-agent.sock
-  
-          autoload -Uz vcs_info
-          precmd() { vcs_info }
-          setopt PROMPT_SUBST
-          zstyle ':vcs_info:git:*' formats ' %F{214}(%b)%f'
-          PROMPT='%F{142}%n%f@%F{108}%m%f %F{223}%~%f''${vcs_info_msg_0_} %(?.%F{142}.%F{167})%#%f '
+          <<zshrc>> 
         '';
       };
     };
   }
+#+end_src
+**** zshrc
+#+name: zshrc
+#+begin_src zsh :tangle no
+  export TERM=xterm-256color
+  export SSH_AUTH_SOCK=/home/kin/.bitwarden-ssh-agent.sock
+
+  autoload -Uz vcs_info
+  precmd() { vcs_info }
+  setopt PROMPT_SUBST
+  zstyle ':vcs_info:git:*' formats ' %F{214}(%b)%f'
+  PROMPT='%F{142}%n%f@%F{108}%m%f %F{223}%~%f''${vcs_info_msg_0_} %(?.%F{142}.%F{167})%#%f '
+
+
+  # This is for zsh to communicate with libvterm in emacs
+  vterm_printf() {
+    if [ -n "$TMUX" ] \
+        && { [ "''${TERM%%-*}" = "tmux" ] \
+            || [ "''${TERM%%-*}" = "screen" ]; }; then
+        # Tell tmux to pass the escape sequences through
+        printf "\ePtmux;\e\e]%s\007\e\\" "$1"
+    elif [ "''${TERM%%-*}" = "screen" ]; then
+        # GNU screen (screen, screen-256color, screen-256color-bce)
+        printf "\eP\e]%s\007\e\\" "$1"
+    else
+        printf "\e]%s\e\\" "$1"
+    fi
+  }
+
+  vterm_prompt_end() {
+      vterm_printf "51;A$(whoami)@$(hostname):$(pwd)"
+  }
+  setopt PROMPT_SUBST
+  PROMPT=$PROMPT'%{$(vterm_prompt_end)%}'
 #+end_src
 *** Foot
 #+begin_src nix :tangle modules/features/apps/foot.nix 
@@ -2011,7 +2046,6 @@ The default hosts structure goes as follows
           flags = {
             "--confirm-legal-notice" = "";
             "--webui-port=3535" = "";
-            "-d" = "";
           };
         };
       };
@@ -3141,6 +3175,13 @@ By not doing the above nginx will fail which can be parsed using the ~journalctl
             enableACME = true;
             locations."/" = {
               proxyPass = "http://127.0.0.1:4110";
+            };
+          };
+          "wireguard.peanutbutter.quest" = {
+            forceSSL = true;
+            enableACME = true;
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:44422";
             };
           };
           "proxy.peanutbutter.quest" = {
