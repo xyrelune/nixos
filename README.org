@@ -2914,7 +2914,7 @@ This uses a config generated for wireguard servers running at my home.
               allowedIPs = [
                 "0.0.0.0/0"
               ];
-              endpoint = "peanutbutter.quest:44433";
+              endpoint = "127.0.0.1:44433";
             }
           ];
         };
@@ -3182,6 +3182,7 @@ By not doing the above nginx will fail which can be parsed using the ~journalctl
             enableACME = true;
             locations."/" = {
               proxyPass = "http://127.0.0.1:44422";
+              proxyWebsockets = true;
             };
           };
           "proxy.peanutbutter.quest" = {

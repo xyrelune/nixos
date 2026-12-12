@@ -58,6 +58,7 @@
           enableACME = true;
           locations."/" = {
             proxyPass = "http://127.0.0.1:44422";
+            proxyWebsockets = true;
           };
         };
         "proxy.peanutbutter.quest" = {
