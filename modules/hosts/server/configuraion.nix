@@ -36,6 +36,7 @@
       self.nixosModules.navidrome
       self.nixosModules.thelounge
       self.nixosModules.koito
+      self.nixosModules.immich
       # self.nixosModules.tinyproxy
       # self.nixosModules.tinyproxysecrets
       # self.nixosModules.headscale

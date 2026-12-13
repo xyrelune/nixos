@@ -14,7 +14,7 @@
       # recommendedProxySettings = true;
       # recommendedTlsSettings = true;
       # recommendedOptimisation = true;
-
+      clientMaxBodySize = "102400m";
       virtualHosts = {
         "vault.peanutbutter.quest" = {
           forceSSL = true;
@@ -100,6 +100,14 @@
           enableACME = true;
           locations."/" = {
             proxyPass = "http://127.0.0.1:9988";
+            proxyWebsockets = true;
+          };
+        };
+        "immich.peanutbutter.quest" = {
+          forceSSL = true;
+          enableACME = true;
+          locations."/" = {
+            proxyPass = "http://127.0.0.1:2283";
             proxyWebsockets = true;
           };
         };

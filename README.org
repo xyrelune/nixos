@@ -309,6 +309,7 @@ The default hosts structure goes as follows
           (ungoogled-chromium.override {
             enableWideVine = true;
           })
+          pinentry-tty
           
           inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
          
@@ -319,10 +320,25 @@ The default hosts structure goes as follows
       virtualisation.waydroid.enable = true;
       # Newer kernel versions may need
       virtualisation.waydroid.package = pkgs.waydroid-nftables;
+
+      
       security.polkit = {
         enable = true;
-        enablePkexecWrapper = true;
+        enablePkexecWrapper = true;  
       }; 
+      systemd.user.services.lxqt-polkit-agent-1 = {
+        description = "lxqt-polkit-agent-1";
+        wantedBy = [ "graphical-session.target" ];
+        wants = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        serviceConfig = {
+          Type = "simple";
+          ExecStart = "${pkgs.lxqt.lxqt-policykit}/bin/lxqt-policykit-agent";
+          Restart = "on-failure";
+          RestartSec = 1;
+          TimeoutStopSec = 10;
+        };
+      };
       
       environment.sessionVariables = {
         TERM = "xterm-256color";
@@ -437,6 +453,7 @@ The default hosts structure goes as follows
         self.nixosModules.navidrome
         self.nixosModules.thelounge
         self.nixosModules.koito
+        self.nixosModules.immich
         # self.nixosModules.tinyproxy
         # self.nixosModules.tinyproxysecrets
         # self.nixosModules.headscale
@@ -2997,9 +3014,6 @@ This uses a config generated for wireguard servers running at my home.
               size = 12;
             };
           };
-          services.hyprpolkitagent = {
-            enable = true;
-          };
           qt = {
             enable = true;
             platformTheme.name = "gtk3";
@@ -3138,7 +3152,7 @@ By not doing the above nginx will fail which can be parsed using the ~journalctl
         # recommendedProxySettings = true;
         # recommendedTlsSettings = true;
         # recommendedOptimisation = true;
-
+        clientMaxBodySize = "102400m";
         virtualHosts = {
           "vault.peanutbutter.quest" = {
             forceSSL = true;
@@ -3224,6 +3238,14 @@ By not doing the above nginx will fail which can be parsed using the ~journalctl
             enableACME = true;
             locations."/" = {
               proxyPass = "http://127.0.0.1:9988";
+              proxyWebsockets = true;
+            };
+          };
+          "immich.peanutbutter.quest" = {
+            forceSSL = true;
+            enableACME = true;
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:2283";
               proxyWebsockets = true;
             };
           };
@@ -4403,6 +4425,28 @@ The main peers would be:
             "-c" = "/run/secrets/rendered/tinyproxy/secret.conf";
           };
         };
+      };
+    };
+  }
+#+end_src
+*** Immmich
+#+begin_src nix :tangle modules/features/web/immich.nix
+  {
+    self,
+    inputs,
+    ...
+  }: {
+    flake.nixosModules.immich = {
+      pkgs,
+      config,
+      ...
+    }: {
+      services.immich = {
+        enable = true;
+        host = "0.0.0.0";
+        mediaLocation = "/mnt/multimedia/photos";
+        # user = "media";
+        # group = "media";
       };
     };
   }

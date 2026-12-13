@@ -42,9 +42,6 @@
             size = 12;
           };
         };
-        services.hyprpolkitagent = {
-          enable = true;
-        };
         qt = {
           enable = true;
           platformTheme.name = "gtk3";

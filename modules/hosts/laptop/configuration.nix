@@ -141,6 +141,7 @@
         (ungoogled-chromium.override {
           enableWideVine = true;
         })
+        pinentry-tty
         
         inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
        
@@ -151,10 +152,25 @@
     virtualisation.waydroid.enable = true;
     # Newer kernel versions may need
     virtualisation.waydroid.package = pkgs.waydroid-nftables;
+
+    
     security.polkit = {
       enable = true;
-      enablePkexecWrapper = true;
+      enablePkexecWrapper = true;  
     }; 
+    systemd.user.services.lxqt-polkit-agent-1 = {
+      description = "lxqt-polkit-agent-1";
+      wantedBy = [ "graphical-session.target" ];
+      wants = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      serviceConfig = {
+        Type = "simple";
+        ExecStart = "${pkgs.lxqt.lxqt-policykit}/bin/lxqt-policykit-agent";
+        Restart = "on-failure";
+        RestartSec = 1;
+        TimeoutStopSec = 10;
+      };
+    };
     
     environment.sessionVariables = {
       TERM = "xterm-256color";
