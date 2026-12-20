@@ -736,7 +736,7 @@ The default hosts structure goes as follows
             skip-at-startup = _: {};
           };
           animations = {
-            slowdown = 0.5;
+            slowdown = 1;
           };
           gestures = {
             hot-corners = {
@@ -763,8 +763,8 @@ The default hosts structure goes as follows
             gaps = 4;
             center-focused-column = "never";
             focus-ring = {
-              active-color = "#ebdbb2";
-              inactive-color = "#665c54";
+              active-color = "#7aa2f7";
+              inactive-color = "#444b6a";
               width = 2;
             };
           };
@@ -847,10 +847,10 @@ The default hosts structure goes as follows
             }
           ];
           binds = {
-            "Mod+T".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
-            "Mod+Return".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
+            "Mod+Return".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
+            "Mod+T".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
             "Mod+D".spawn-sh = "${self'.packages.myRofi}/bin/rofi -show drun";
-            "Mod+B".spawn-sh = "chromium";
+            "Mod+B".spawn-sh = "librewolf";
             "Mod+U".spawn-sh = "emacsclient -c";
             "Mod+P".spawn-sh = "spotify";
 
@@ -943,7 +943,7 @@ The default hosts structure goes as follows
             "Mod+Shift+T".spawn-sh = "rofi-rbw --action type --target totp --clear-after 30"; 
           };
           spawn-sh-at-startup = [
-            "${lib.getExe pkgs.swaybg} -i ${wallspath}/flowers.jpg"
+            "${lib.getExe pkgs.swaybg} -i ${wallspath}/dune.jpg"
             "${self'.packages.myWaybar}/bin/waybar"
             "${self'.packages.myMako}/bin/mako"
           ];
@@ -1032,9 +1032,9 @@ The default hosts structure goes as follows
   autoload -Uz vcs_info
   precmd() { vcs_info }
   setopt PROMPT_SUBST
-  zstyle ':vcs_info:git:*' formats ' %F{214}(%b)%f'
-  PROMPT='%F{142}%n%f@%F{108}%m%f %F{223}%~%f''${vcs_info_msg_0_} %(?.%F{142}.%F{167})%#%f '
+  zstyle ':vcs_info:git:*' formats ' %F{111}(%b)%f'
 
+  PROMPT='%F{110}%n%f@%F{109}%m%f %F{146}%~%f''${vcs_info_msg_0_} %(?.%F{110}.%F{203})%#%f '
 
   # This is for zsh to communicate with libvterm in emacs
   vterm_printf() {
@@ -1489,9 +1489,9 @@ The default hosts structure goes as follows
                   '';
                 };
                 gruvbox = {
-                  package = gruvbox-nvim;
+                  package = tokyonight-nvim;
                   setup = ''
-                    vim.cmd("colorscheme gruvbox")
+                    vim.cmd("colorscheme tokyonight-night")
                   '';
                 };
               };
@@ -1587,6 +1587,7 @@ The default hosts structure goes as follows
           sops
           empv
           ess
+          tokyo-night
         ];
       };
     };
@@ -1661,17 +1662,22 @@ The default hosts structure goes as follows
     (require 'emms-info))
 
   ;; Doom Themes
-  (use-package doom-themes
-    :custom
-    (doom-themes-enable-bold t)
-    (doom-themes-enable-italic t)
+  ;; (use-package doom-themes
+  ;;   :custom
+  ;;   (doom-themes-enable-bold t)
+  ;;   (doom-themes-enable-italic t)
+  ;;   :config
+  ;;   (load-theme 'doom-gruvbox t))
+
+  ;; Tokyo Night
+  (use-package tokyo-night
     :config
-    (load-theme 'doom-gruvbox t))
+    (load-theme 'tokyo-night t))
 
   ;; Doom Modeline
-  (use-package doom-modeline
-    :config
-    (doom-modeline-mode 1))
+  ;; (use-package doom-modeline
+  ;;   :config
+  ;;   (doom-modeline-mode 1))
 
   (use-package bash-completion
     :config
@@ -1825,61 +1831,65 @@ The default hosts structure goes as follows
           };
         };
         "style.css".content = ''
-          #waybar {
-              font-family: 'Iosevka Nerd Font Propo';
-              font-size: 16px;
-              font-weight: normal;
-              background-color: rgba(40, 40, 40, 1);
-          }
-          
-          #cpu {
-              color: #d79921;
-          }
-          
-          #memory {
-              color: #98971a;
-          }
-          
-          #battery {
-              color: #d65d0e;
-          }
-          
-          #clock.date {
-              color: #fe8019;
-          }
-          
-          #clock.time {
-              color: #fb4934;
-          }
-          
-          #window {
-              color: #928374;
-          }
-          
-          #workspaces button {
-              all: initial;
-              color: #928374;
-              padding: 0 8px;
-              margin: 0;
-          }
-          
-          #workspaces button.active {
-              color: #83a598;
-          }
-          
-          #workspaces button:hover {
-              color: #ebdbb2;
-          }
-          
-          #custom-seperator {
-              color: #665c54;
-              padding: 0;
-          }
+          <<waybar-style.css>>
         '';
       };
     };
   }
 
+#+end_src
+#+name: waybar-style.css
+#+begin_src css :tangle no
+  #waybar {
+    font-family: 'Iosevka Nerd Font Propo';
+    font-size: 16px;
+    font-weight: normal;
+    background-color: rgba(26, 27, 38, 1);
+}
+
+#cpu {
+    color: #e0af68;
+}
+
+#memory {
+    color: #9ece6a;
+}
+
+#battery {
+    color: #f7768e;
+}
+
+#clock.date {
+    color: #ff9e64;
+}
+
+#clock.time {
+    color: #bb9af7;
+}
+
+#window {
+    color: #787c99;
+}
+
+#workspaces button {
+    all: initial;
+    color: #565f89;
+    padding: 0 8px;
+    margin: 0;
+}
+
+#workspaces button.active {
+    color: #7aa2f7;
+}
+
+#workspaces button:hover {
+    color: #a9b1d6;
+}
+
+#custom-seperator {
+    color: #444b6a;
+    padding: 0;
+}
 #+end_src
 *** Rofi
 #+begin_src nix :tangle modules/features/apps/rofi.nix
@@ -1905,10 +1915,172 @@ The default hosts structure goes as follows
     }: {
       packages.myRofi = inputs.wrapper-modules.wrappers.rofi.wrap {
         inherit pkgs;
-        theme = "gruvbox-dark";
+        "config.rasi".content = ''
+          <<theme.rasi>>
+        '';
       };
     };
   }
+#+end_src
+#+name: theme.rasi
+#+begin_src rasi :tangle no
+  /*******************************************************************************
+ * ROFI Color theme
+ * User: Lairizzle
+ * Copyright: Lairizzle
+ ********************************************************************************/
+
+ * {
+    selected-normal-foreground:  rgba(125, 207, 255, 1);     /* blue highlight */
+    foreground:                  rgba(224, 234, 252, 1);     /* bright */
+    normal-foreground:           @foreground;
+    alternate-normal-background: rgba(36, 40, 59, 1);        /* #24283b */
+    red:                         rgba(247, 118, 142, 1);     /* #f7768e */
+    selected-urgent-foreground:  rgba(125, 207, 255, 1);     /* bright blue */
+    blue:                        rgba(125, 207, 255, 1);     /* #7dcfff */
+    urgent-foreground:           rgba(247, 118, 142, 1);     /* #f7768e */
+    alternate-urgent-background: rgba(36, 40, 59, 1);        /* #24283b */
+    active-foreground:           rgba(125, 207, 255, 1);     /* blue */
+    lightbg:                     rgba(217, 222, 239, 1);
+    selected-active-foreground:  rgba(125, 207, 255, 1);
+    alternate-active-background: rgba(36, 40, 59, 1);
+    background:                  rgba(26, 27, 38, 0.93);     /* #1a1b26 */
+    bordercolor:                 rgba(125, 207, 255, 1);     /* #7dcfff */
+    alternate-normal-foreground: @foreground;
+    normal-background:           rgba(36, 40, 59, 0.06);
+    lightfg:                     rgba(200, 210, 255, 1);     /* bright dim text */
+    selected-normal-background:  rgba(65, 72, 104, 1);       /* #414868 */
+    border-color:                @bordercolor;
+    spacing:                     2;
+    separatorcolor:              rgba(65, 72, 104, 1);
+    urgent-background:           rgba(26, 27, 38, 1);        /* #1a1b26 */
+    selected-urgent-background:  rgba(247, 118, 142, 1);
+    alternate-urgent-foreground: @urgent-foreground;
+    background-color:            rgba(0, 0, 0, 0);
+    alternate-active-foreground: @active-foreground;
+    active-background:           rgba(26, 27, 38, 1);
+    selected-active-background:  rgba(65, 72, 104, 1);       /* #414868 */
+}
+
+window {
+    background-color: @background;
+    border:           2;
+		border-radius:		8px;
+    padding:          5;
+		width:						20%;
+		height:						20%;
+}
+mainbox {
+    border:  0;
+    padding: 0;
+}
+message {
+    border:       2px 0px 0px ;
+    border-color: @separatorcolor;
+    padding:      1px ;
+}
+textbox {
+    text-color: @foreground;
+}
+listview {
+    fixed-height: 0;
+    border:       2px 0px 0px ;
+    border-color: @separatorcolor;
+    spacing:      2px ;
+    scrollbar:    true;
+    padding:      2px 0px 0px ;
+}
+element {
+    border:  0;
+    padding: 1px ;
+}
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+}
+element.normal.normal {
+    background-color: @normal-background;
+    text-color:       @normal-foreground;
+}
+element.normal.urgent {
+    background-color: @urgent-background;
+    text-color:       @urgent-foreground;
+}
+element.normal.active {
+    background-color: @active-background;
+    text-color:       @active-foreground;
+}
+element.selected.normal {
+    background-color: @selected-normal-background;
+    text-color:       @selected-normal-foreground;
+}
+element.selected.urgent {
+    background-color: @selected-urgent-background;
+    text-color:       @selected-urgent-foreground;
+}
+element.selected.active {
+    background-color: @selected-active-background;
+    text-color:       @selected-active-foreground;
+}
+element.alternate.normal {
+    background-color: @alternate-normal-background;
+    text-color:       @alternate-normal-foreground;
+}
+element.alternate.urgent {
+    background-color: @alternate-urgent-background;
+    text-color:       @alternate-urgent-foreground;
+}
+element.alternate.active {
+    background-color: @alternate-active-background;
+    text-color:       @alternate-active-foreground;
+}
+scrollbar {
+    width:        4px ;
+    border:       0;
+    handle-width: 8px ;
+    padding:      0;
+}
+mode-switcher {
+    border:       2px 0px 0px ;
+    border-color: @separatorcolor;
+}
+button.selected {
+    background-color: @selected-normal-background;
+    text-color:       @selected-normal-foreground;
+}
+inputbar {
+    spacing:    0;
+    text-color: @normal-foreground;
+    padding:    1px ;
+}
+case-indicator {
+    spacing:    0;
+    text-color: @normal-foreground;
+}
+entry {
+    spacing:    0;
+    text-color: @normal-foreground;
+}
+prompt {
+    spacing:    0;
+    text-color: @normal-foreground;
+}
+inputbar {
+    children:   [ prompt,textbox-prompt-colon,entry,case-indicator ];
+}
+textbox-prompt-colon {
+    expand:     false;
+    str:        ":";
+    margin:     0px 0.3em 0em 0em ;
+    text-color: @normal-foreground;
+}
+scrollbar {
+    width:        4px;
+    border:       0;
+    handle-width: 8px;
+    padding:      0;
+    handle-color: rgba(125, 207, 255, 0.8);  /* bright blue scrollbar handle */
+}
 #+end_src
 *** Mako
 #+begin_src nix :tangle modules/features/apps/mako.nix
@@ -1932,21 +2104,21 @@ The default hosts structure goes as follows
           width = 300;
           height = 110;
           padding = "0,15,20";
-          background-color = "#282828";
-          text-color = "#ebdbb2";
-          border-color = "#458588";
-          progress-color = "#504945";
+          background-color = "#1a1b26";
+          text-color = "#a9b1d6";
+          border-color = "#7aa2f7";
+          progress-color = "#444b6a";
           
           "urgency=low" = {
-            border-color = "#665c54";
+            border-color = "#565f89";
           };
           
           "urgency=normal" = {
-            border-color = "#d79921";
+            border-color = "#e0af68";
           };
           
           "urgency=high" = {
-            border-color = "#cc241d";
+            border-color = "#f7768e";
             default-timeout = 0;
           };
         };
@@ -1963,7 +2135,7 @@ The default hosts structure goes as follows
   }: {
     perSystem = {
       pkgs,
-      ...
+        ...
     }: {
       packages.myAlacritty = inputs.wrapper-modules.wrappers.alacritty.wrap {
         inherit pkgs;
@@ -1986,57 +2158,35 @@ The default hosts structure goes as follows
             };
             blink_interval = 600;
           };
-     
+          
           scrolling.history = 10000;
-     
+          
           colors = {
             primary = {
-              background = "#282828";
-              foreground = "#ebdbb2";
-              bright_foreground = "#fbf1c7";
+              background = "#1a1b26";
+              foreground = "#a9b1d6";
             };
-     
-            cursor = {
-              text = "CellBackground";
-              cursor = "#fabd2f";
-            };
-     
-            selection = {
-              text = "CellBackground";
-              background = "#665c54";
-            };
-     
+
             normal = {
-              black = "#282828";
-              red = "#cc241d";
-              green = "#98971a";
-              yellow = "#d79921";
-              blue = "#458588";
-              magenta = "#b16286";
-              cyan = "#689d6a";
-              white = "#a89984";
+              black = "#32344a";
+              red = "#f7768e";
+              green = "#9ece6a";
+              yellow = "#e0af68";
+              blue = "#7aa2f7";
+              magenta = "#ad8ee6";
+              cyan = "#449dab";
+              white = "#787c99";
             };
-     
+
             bright = {
-              black = "#928374";
-              red = "#fb4934";
-              green = "#b8bb26";
-              yellow = "#fabd2f";
-              blue = "#83a598";
-              magenta = "#d3869b";
-              cyan = "#8ec07c";
-              white = "#ebdbb2";
-            };
-     
-            dim = {
-              black = "#32302f";
-              red = "#9d0006";
-              green = "#79740e";
-              yellow = "#b57614";
-              blue = "#076678";
-              magenta = "#8f3f71";
-              cyan = "#427b58";
-              white = "#928374";
+              black = "#444b6a";
+              red = "#ff7a93";
+              green = "#b9f27c";
+              yellow = "#ff9e64";
+              blue = "#7da6ff";
+              magenta = "#bb9af7";
+              cyan = "#0db9d7";
+              white = "#acb0d0";
             };
           };
         };
@@ -3002,8 +3152,8 @@ This uses a config generated for wireguard servers running at my home.
             enable = true;
             gtk4.theme = null;
             theme = {
-              name = "Gruvbox-Dark";
-              package = pkgs.gruvbox-gtk-theme; 
+              name = "Tokyonight-Dark";
+              package = pkgs.tokyonight-gtk-theme; 
             };
             iconTheme = {
               package = pkgs.gruvbox-plus-icons;

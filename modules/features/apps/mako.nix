@@ -18,21 +18,21 @@
         width = 300;
         height = 110;
         padding = "0,15,20";
-        background-color = "#282828";
-        text-color = "#ebdbb2";
-        border-color = "#458588";
-        progress-color = "#504945";
+        background-color = "#1a1b26";
+        text-color = "#a9b1d6";
+        border-color = "#7aa2f7";
+        progress-color = "#444b6a";
         
         "urgency=low" = {
-          border-color = "#665c54";
+          border-color = "#565f89";
         };
         
         "urgency=normal" = {
-          border-color = "#d79921";
+          border-color = "#e0af68";
         };
         
         "urgency=high" = {
-          border-color = "#cc241d";
+          border-color = "#f7768e";
           default-timeout = 0;
         };
       };

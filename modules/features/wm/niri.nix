@@ -31,7 +31,7 @@
           skip-at-startup = _: {};
         };
         animations = {
-          slowdown = 0.5;
+          slowdown = 1;
         };
         gestures = {
           hot-corners = {
@@ -58,8 +58,8 @@
           gaps = 4;
           center-focused-column = "never";
           focus-ring = {
-            active-color = "#ebdbb2";
-            inactive-color = "#665c54";
+            active-color = "#7aa2f7";
+            inactive-color = "#444b6a";
             width = 2;
           };
         };
@@ -142,10 +142,10 @@
           }
         ];
         binds = {
-          "Mod+T".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
-          "Mod+Return".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
+          "Mod+Return".spawn-sh = ''emacsclient -c --eval "(vterm t)"'';
+          "Mod+T".spawn-sh = ''emacsclient -c --eval "(eshell t)"'';            
           "Mod+D".spawn-sh = "${self'.packages.myRofi}/bin/rofi -show drun";
-          "Mod+B".spawn-sh = "chromium";
+          "Mod+B".spawn-sh = "librewolf";
           "Mod+U".spawn-sh = "emacsclient -c";
           "Mod+P".spawn-sh = "spotify";
 
@@ -238,7 +238,7 @@
           "Mod+Shift+T".spawn-sh = "rofi-rbw --action type --target totp --clear-after 30"; 
         };
         spawn-sh-at-startup = [
-          "${lib.getExe pkgs.swaybg} -i ${wallspath}/flowers.jpg"
+          "${lib.getExe pkgs.swaybg} -i ${wallspath}/dune.jpg"
           "${self'.packages.myWaybar}/bin/waybar"
           "${self'.packages.myMako}/bin/mako"
         ];

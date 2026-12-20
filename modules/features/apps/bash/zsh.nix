@@ -46,9 +46,9 @@
         autoload -Uz vcs_info
         precmd() { vcs_info }
         setopt PROMPT_SUBST
-        zstyle ':vcs_info:git:*' formats ' %F{214}(%b)%f'
-        PROMPT='%F{142}%n%f@%F{108}%m%f %F{223}%~%f''${vcs_info_msg_0_} %(?.%F{142}.%F{167})%#%f '
+        zstyle ':vcs_info:git:*' formats ' %F{111}(%b)%f'
         
+        PROMPT='%F{110}%n%f@%F{109}%m%f %F{146}%~%f''${vcs_info_msg_0_} %(?.%F{110}.%F{203})%#%f '
         
         # This is for zsh to communicate with libvterm in emacs
         vterm_printf() {

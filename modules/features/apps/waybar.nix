@@ -57,54 +57,54 @@
         };
       };
       "style.css".content = ''
-        #waybar {
+          #waybar {
             font-family: 'Iosevka Nerd Font Propo';
             font-size: 16px;
             font-weight: normal;
-            background-color: rgba(40, 40, 40, 1);
+            background-color: rgba(26, 27, 38, 1);
         }
         
         #cpu {
-            color: #d79921;
+            color: #e0af68;
         }
         
         #memory {
-            color: #98971a;
+            color: #9ece6a;
         }
         
         #battery {
-            color: #d65d0e;
+            color: #f7768e;
         }
         
         #clock.date {
-            color: #fe8019;
+            color: #ff9e64;
         }
         
         #clock.time {
-            color: #fb4934;
+            color: #bb9af7;
         }
         
         #window {
-            color: #928374;
+            color: #787c99;
         }
         
         #workspaces button {
             all: initial;
-            color: #928374;
+            color: #565f89;
             padding: 0 8px;
             margin: 0;
         }
         
         #workspaces button.active {
-            color: #83a598;
+            color: #7aa2f7;
         }
         
         #workspaces button:hover {
-            color: #ebdbb2;
+            color: #a9b1d6;
         }
         
         #custom-seperator {
-            color: #665c54;
+            color: #444b6a;
             padding: 0;
         }
       '';

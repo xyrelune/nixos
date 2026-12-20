@@ -153,9 +153,9 @@
                 '';
               };
               gruvbox = {
-                package = gruvbox-nvim;
+                package = tokyonight-nvim;
                 setup = ''
-                  vim.cmd("colorscheme gruvbox")
+                  vim.cmd("colorscheme tokyonight-night")
                 '';
               };
             };

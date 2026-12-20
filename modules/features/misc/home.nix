@@ -30,8 +30,8 @@
           enable = true;
           gtk4.theme = null;
           theme = {
-            name = "Gruvbox-Dark";
-            package = pkgs.gruvbox-gtk-theme; 
+            name = "Tokyonight-Dark";
+            package = pkgs.tokyonight-gtk-theme; 
           };
           iconTheme = {
             package = pkgs.gruvbox-plus-icons;

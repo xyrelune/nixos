@@ -89,17 +89,22 @@
           (require 'emms-info))
         
         ;; Doom Themes
-        (use-package doom-themes
-          :custom
-          (doom-themes-enable-bold t)
-          (doom-themes-enable-italic t)
+        ;; (use-package doom-themes
+        ;;   :custom
+        ;;   (doom-themes-enable-bold t)
+        ;;   (doom-themes-enable-italic t)
+        ;;   :config
+        ;;   (load-theme 'doom-gruvbox t))
+        
+        ;; Tokyo Night
+        (use-package tokyo-night
           :config
-          (load-theme 'doom-gruvbox t))
+          (load-theme 'tokyo-night t))
         
         ;; Doom Modeline
-        (use-package doom-modeline
-          :config
-          (doom-modeline-mode 1))
+        ;; (use-package doom-modeline
+        ;;   :config
+        ;;   (doom-modeline-mode 1))
         
         (use-package bash-completion
           :config
@@ -239,6 +244,7 @@
         sops
         empv
         ess
+        tokyo-night
       ];
     };
   };
