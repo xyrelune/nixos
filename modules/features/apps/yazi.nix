@@ -25,7 +25,6 @@
       plugins = with pkgs.yaziPlugins; {
         drag = drag;
         git = git;
-        gvfs = gvfs;
         smart-enter = smart-enter;
       };
     };

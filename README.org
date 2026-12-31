@@ -187,7 +187,6 @@ The default hosts structure goes as follows
         self.nixosModules.vim
         self.nixosModules.nvf
         self.nixosModules.tmux
-        self.nixosModules.foot
         self.nixosModules.localCA
         self.nixosModules.customFonts
         self.nixosModules.wg-quick
@@ -354,8 +353,6 @@ The default hosts structure goes as follows
           generateKey = true;
         };
       };
-
-      services.gvfs.enable = true;
 
       nix.settings.experimental-features = ["nix-command" "flakes"];
 
@@ -1233,7 +1230,6 @@ The default hosts structure goes as follows
         plugins = with pkgs.yaziPlugins; {
           drag = drag;
           git = git;
-          gvfs = gvfs;
           smart-enter = smart-enter;
         };
       };

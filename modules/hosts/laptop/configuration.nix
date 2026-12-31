@@ -19,7 +19,6 @@
       self.nixosModules.vim
       self.nixosModules.nvf
       self.nixosModules.tmux
-      self.nixosModules.foot
       self.nixosModules.localCA
       self.nixosModules.customFonts
       self.nixosModules.wg-quick
@@ -186,8 +185,6 @@
         generateKey = true;
       };
     };
-
-    services.gvfs.enable = true;
 
     nix.settings.experimental-features = ["nix-command" "flakes"];
 
