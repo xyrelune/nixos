@@ -193,8 +193,9 @@ The default hosts structure goes as follows
         self.nixosModules.wg-quick
         self.nixosModules.emacs
         self.nixosModules.home
+        self.nixosModules.bash
         #self.nixosModules.fish
-        self.nixosModules.zsh
+        # self.nixosModules.zsh
         # self.nixosModules.tailscale
 
         inputs.sops-nix.nixosModules.sops
@@ -243,8 +244,8 @@ The default hosts structure goes as follows
 
       users.users.kin = {
         isNormalUser = true;
-        extraGroups = ["wheel"];
-        #shell = pkgs.bash;
+        extraGroups = ["wheel" "uinput"];
+        shell = pkgs.bash;
         home = "/home/kin/";
         packages = with pkgs; [
           libnotify
@@ -369,7 +370,7 @@ The default hosts structure goes as follows
           #mullvad
           #mullvad-vpn
           
-          #inputs.xwayland-satellite.packages.${pkgs.system}.xwayland-satellite
+          inputs.xwayland-satellite.packages.${pkgs.system}.xwayland-satellite
         ];
       };
 
@@ -389,6 +390,27 @@ The default hosts structure goes as follows
         };
       };
 
+      # services.sunshine = {
+      #   enable = true;
+      #   autoStart = true;
+      #   capSysAdmin = true;
+      #   openFirewall = true;
+      # };
+      # # security.wrappers.sunshine = {
+      # #   owner = "root";
+      # #   group = "root";
+      # #   capabilities = "cap_sys_admin+p";
+      # #   source = "${pkgs.sunshine}/bin/sunshine";
+      # # };
+      # hardware.uinput.enable = true;
+      # hardware.opengl = {
+      #   enable = true;
+      #   extraPackages = with pkgs; [
+      #     vpl-gpu-rt
+      #     intel-media-driver
+      #   ];
+      # };
+      
       networking.wireless.enable = false;
       networking.wireless.iwd.enable = true;
       networking.networkmanager.wifi.backend = "iwd";
@@ -439,7 +461,7 @@ The default hosts structure goes as follows
         self.nixosModules.vaultwarden
         self.nixosModules.miniflux
         self.nixosModules.docker
-        self.nixosModules.zsh
+        self.nixosModules.bash
         self.nixosModules.yazi
         #self.nixosModules.stirlingpdf
         self.nixosModules.whatmp3
@@ -452,7 +474,7 @@ The default hosts structure goes as follows
         self.nixosModules.radicale
         self.nixosModules.navidrome
         self.nixosModules.thelounge
-        self.nixosModules.koito
+        # self.nixosModules.koito
         self.nixosModules.immich
         # self.nixosModules.tinyproxy
         # self.nixosModules.tinyproxysecrets
@@ -973,41 +995,25 @@ The default hosts structure goes as follows
   }
 #+end_src
 ** Applications
-*** Zsh
-#+begin_src nix :tangle modules/features/apps/bash/zsh.nix 
+*** Bash
+#+begin_src nix :tangle modules/features/apps/bash/bash.nix
   {
     self,
     inputs,
-    moduleWithSystem,
     ...
   }: {
-    flake.nixosModules.zsh = moduleWithSystem ({
-      config,
-      pkgs,
-      self',
-      ...
-    }: { 
-        config = {
-          nixpkgs.overlays = [
-            (final: prev: {
-              zsh = self'.packages.zsh;
-            })
-          ];
-          programs.zsh = {
-            enable = true;
-            enableCompletion = true;
-          };
-          users.users.kin.shell = pkgs.zsh;
-        };
-    });
-    perSystem =  {
+    flake.nixosModules.bash = {
       lib,
       pkgs,
       ...
     }: {
-      packages.zsh = inputs.wrapper-modules.wrappers.zsh.wrap {
-        inherit pkgs;
-        zshAliases = {
+      systemd.tmpfiles.rules = [
+        "L+ /home/kin/.bashrc - - - - ${./bashrc}"
+      ];
+      programs.bash = {
+        enable = true;
+        enableLsColors = true;
+        shellAliases = {
           nrs = "nixos-rebuild switch --sudo --flake /home/kin/nixos/#$(hostname)";
           y = lib.getExe pkgs.yazi;
           ls = "${lib.getExe pkgs.lsd} -l";
@@ -1016,111 +1022,13 @@ The default hosts structure goes as follows
           lt = "${lib.getExe pkgs.lsd} --tree";
           server_rebuild = "nixos-rebuild switch --flake ~/nixos#server --target-host kin@peanutbutter.quest --build-host kin@peanutbutter.quest --sudo --ask-sudo-password"; 
         };
-        zshrc.content = ''
-          <<zshrc>> 
-        '';
       };
     };
   }
 #+end_src
-**** zshrc
-#+name: zshrc
-#+begin_src zsh :tangle no
+#+begin_src bash :tangle modules/features/apps/bash/bashrc
   export TERM=xterm-256color
   export SSH_AUTH_SOCK=/home/kin/.bitwarden-ssh-agent.sock
-
-  autoload -Uz vcs_info
-  precmd() { vcs_info }
-  setopt PROMPT_SUBST
-  zstyle ':vcs_info:git:*' formats ' %F{111}(%b)%f'
-
-  PROMPT='%F{110}%n%f@%F{109}%m%f %F{146}%~%f''${vcs_info_msg_0_} %(?.%F{110}.%F{203})%#%f '
-
-  # This is for zsh to communicate with libvterm in emacs
-  vterm_printf() {
-    if [ -n "$TMUX" ] \
-        && { [ "''${TERM%%-*}" = "tmux" ] \
-            || [ "''${TERM%%-*}" = "screen" ]; }; then
-        # Tell tmux to pass the escape sequences through
-        printf "\ePtmux;\e\e]%s\007\e\\" "$1"
-    elif [ "''${TERM%%-*}" = "screen" ]; then
-        # GNU screen (screen, screen-256color, screen-256color-bce)
-        printf "\eP\e]%s\007\e\\" "$1"
-    else
-        printf "\e]%s\e\\" "$1"
-    fi
-  }
-
-  vterm_prompt_end() {
-      vterm_printf "51;A$(whoami)@$(hostname):$(pwd)"
-  }
-  setopt PROMPT_SUBST
-  PROMPT=$PROMPT'%{$(vterm_prompt_end)%}'
-#+end_src
-*** Foot
-#+begin_src nix :tangle modules/features/apps/foot.nix 
-  {
-    self,
-    inputs,
-    moduleWithSystem,
-    ...
-  }: {
-    flake.nixosModules.foot = moduleWithSystem ({
-      pkgs,
-      lib,
-      self',
-      ...
-    }: {
-      programs.foot = {
-        enable = true;
-        package = self'.packages.myFoot;
-      };
-    });
-    perSystem = {
-      pkgs,
-      lib,
-      ...
-    }: {
-      packages.myFoot = inputs.wrapper-modules.wrappers.foot.wrap {
-        inherit pkgs;
-        settings = {
-          main = {
-            font = "Iosevka Nerd Font Mono:size=12";
-          };
-          colors-dark = {
-            alpha = "1";
-            blur = "no";
-            
-            foreground = "ebdbb2";
-            background = "282828";
-            
-            selection-foreground = "ebdbb2";
-            selection-background = "504945";
-            
-            urls = "83a598";
-            
-            regular0 = "282828";
-            regular1 = "cc241d";
-            regular2 = "98971a";
-            regular3 = "d79921";
-            regular4 = "458588";
-            regular5 = "b16286";
-            regular6 = "689d6a";
-            regular7 = "a89984";
-            
-            bright0 = "928374";
-            bright1 = "fb4934";
-            bright2 = "b8bb26";
-            bright3 = "fabd2f";
-            bright4 = "83a598";
-            bright5 = "d3869b";
-            bright6 = "8ec07c";
-            bright7 = "ebdbb2";
-          };
-        };
-      };
-    };
-  }
 #+end_src
 *** Tmux
 #+begin_src nix :tangle modules/features/apps/tmux.nix 
@@ -1532,7 +1440,7 @@ The default hosts structure goes as follows
     }: {
       packages.myEmacs = inputs.wrapper-modules.wrappers.emacs.wrap {
         inherit pkgs;
-        package = pkgs.emacs-pgtk;
+        package = pkgs.emacs;
         userDirectory = "~/.emacs.d";
         earlyConfigFile = ''
           <<emacs-early-init-el>>        
@@ -1558,9 +1466,6 @@ The default hosts structure goes as follows
           gcc
         ];
         emacsPackages = epkgs: with epkgs; [
-          #evil
-          #evil-collection
-  	      eat
   	      emms
           nerd-icons
           vterm
@@ -1569,7 +1474,6 @@ The default hosts structure goes as follows
           pdf-tools
           yaml-mode
           powershell
-          multi-vterm
           magit
           vterm-toggle
           org
@@ -1662,22 +1566,22 @@ The default hosts structure goes as follows
     (require 'emms-info))
 
   ;; Doom Themes
-  ;; (use-package doom-themes
-  ;;   :custom
-  ;;   (doom-themes-enable-bold t)
-  ;;   (doom-themes-enable-italic t)
-  ;;   :config
-  ;;   (load-theme 'doom-gruvbox t))
-
-  ;; Tokyo Night
-  (use-package tokyo-night
+  (use-package doom-themes
+    :custom
+    (doom-themes-enable-bold t)
+    (doom-themes-enable-italic t)
     :config
-    (load-theme 'tokyo-night t))
+    (load-theme 'doom-tokyo-night t))
+
+  ;; ;; Tokyo Night
+  ;; (use-package tokyo-night
+  ;;   :config
+  ;;   (load-theme 'tokyo-night t))
 
   ;; Doom Modeline
-  ;; (use-package doom-modeline
-  ;;   :config
-  ;;   (doom-modeline-mode 1))
+  (use-package doom-modeline
+    :config
+    (doom-modeline-mode 1))
 
   (use-package bash-completion
     :config
@@ -1686,7 +1590,6 @@ The default hosts structure goes as follows
             (lambda ()
               (add-hook 'completion-at-point-functions
                         'bash-completion-capf-nonexclusive nil t)))
-  (use-package eat)
 
   ;; Eshell
   (use-package eshell
@@ -1841,7 +1744,7 @@ The default hosts structure goes as follows
 #+name: waybar-style.css
 #+begin_src css :tangle no
   #waybar {
-    font-family: 'Iosevka Nerd Font Propo';
+    font-family: 'Futura';
     font-size: 16px;
     font-weight: normal;
     background-color: rgba(26, 27, 38, 1);
@@ -2365,8 +2268,8 @@ scrollbar {
             lcdfilter = "default";
           };
           defaultFonts = {
-            serif = ["Lato"];
-            sansSerif = ["Lato"];
+            serif = ["Futura"];
+            sansSerif = ["Futura"];
             monospace = ["Iosevka Nerd Font Mono"];
           };
         };
@@ -2443,6 +2346,8 @@ scrollbar {
       sops.secrets = {
         "vaultwarden-backup.env" = {};
         "yamtrack.env" = {};
+        "multi-scrobbler.env" = {};
+        "recyclarr" = {};
       };
       # Runtime
       virtualisation.podman = {
@@ -2467,6 +2372,9 @@ scrollbar {
       # Containers
       virtualisation.oci-containers.containers."multi-scrobbler" = {
           image = "docker.io/foxxmd/multi-scrobbler:latest";
+          environmentFiles = [
+            config.sops.secrets."multi-scrobbler.env".path
+          ];
           environment = {
           "BASE_URL" = "http://192.168.0.122:9078";
           "TZ" = "Asia/Kolkata";
@@ -2502,7 +2410,10 @@ scrollbar {
           ];
       };
       virtualisation.oci-containers.containers."recyclarr" = {
-          image = "ghcr.io/recyclarr/recyclarr:8";
+          image = "ghcr.io/recyclarr/recyclarr:9";
+          environmentFiles = [
+            config.sops.secrets."recyclarr".path
+          ];
           environment = {
           "PGID" = "100";
           "PUID" = "1000";
@@ -2510,6 +2421,9 @@ scrollbar {
           };
           volumes = [
           "/home/kin/data/recyclarr:/config:rw"
+          ];
+          ports = [
+            "7982:7982/tcp"
           ];
           log-driver = "journald";
           extraOptions = [
@@ -2561,6 +2475,47 @@ scrollbar {
         ];
       };
       systemd.services."podman-deluge" = {
+        serviceConfig = {
+          Restart = lib.mkOverride 90 "always";
+        };
+        after = [
+          "podman-network-services_default.service"
+        ];
+        requires = [
+          "podman-network-services_default.service"
+        ];
+        partOf = [
+          "podman-compose-services-root.target"
+        ];
+        wantedBy = [
+          "podman-compose-services-root.target"
+        ];
+      };
+      virtualisation.oci-containers.containers."delugeflac" = {
+        image = "lscr.io/linuxserver/deluge:latest";
+        environment = {
+          "DELUGE_LOGLEVEL" = "error";
+          "PGID" = "169";
+          "PUID" = "980";
+          "TZ" = "Asia/Kolkata";
+        };
+        volumes = [
+          "/home/kin/data/delugeflac/config:/config:rw"
+          "/mnt/multimedia/flac-music:/flac-music:rw"
+        ];
+        ports = [
+          "8113:8112/tcp"
+          "6882:6881/tcp"
+          "6882:6881/udp"
+          "58847:58846/tcp"
+        ];
+        log-driver = "journald";
+        extraOptions = [
+          "--network-alias=delugeflac"
+          "--network=services_default"
+        ];
+      };
+      systemd.services."podman-delugeflac" = {
         serviceConfig = {
           Restart = lib.mkOverride 90 "always";
         };
@@ -3160,7 +3115,7 @@ This uses a config generated for wireguard servers running at my home.
               name = "Gruvbox-Plus-Dark";
             };
             font = {
-              name = "Lato";
+              name = "Futura";
               size = 12;
             };
           };
@@ -3417,6 +3372,24 @@ By not doing the above nginx will fail which can be parsed using the ~journalctl
               proxyWebsockets = true;
             };
           };
+          "recyclarr.server.org" = {
+            forceSSL = true;
+            sslCertificate = "/etc/ssl/local/server.org.pem";
+            sslCertificateKey = "/etc/ssl/local/server.org-key.pem";
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:7982";
+              proxyWebsockets = true;
+            };
+          };          
+          "delugeflac.server.org" = {
+            forceSSL = true;
+            sslCertificate = "/etc/ssl/local/server.org.pem";
+            sslCertificateKey = "/etc/ssl/local/server.org-key.pem";
+            locations."/" = {
+              proxyPass = "http://127.0.0.1:8113";
+              proxyWebsockets = true;
+            };
+          };          
           "rss.server.org" = {
             forceSSL = true;
             sslCertificate = "/etc/ssl/local/server.org.pem";
@@ -4034,6 +4007,16 @@ https://discourse.nixos.org/t/jellyfin-cuda-nixos-unable-to-transcode/79830/5
           };
           "/downloads" = {
             path = "/mnt/external-hdd/downloads/";
+            access = {
+              r = [ "kin" ];
+            };
+            flags = {
+              scan = 60;
+              e2d = true;
+            };
+          };
+          "/multimedia" = {
+            path = "/mnt/multimedia";
             access = {
               r = [ "kin" ];
             };

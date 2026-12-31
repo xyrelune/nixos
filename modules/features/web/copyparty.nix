@@ -72,6 +72,16 @@
             e2d = true;
           };
         };
+        "/multimedia" = {
+          path = "/mnt/multimedia";
+          access = {
+            r = [ "kin" ];
+          };
+          flags = {
+            scan = 60;
+            e2d = true;
+          };
+        };
       };
     };
   };

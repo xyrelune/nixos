@@ -22,7 +22,7 @@
       self.nixosModules.vaultwarden
       self.nixosModules.miniflux
       self.nixosModules.docker
-      self.nixosModules.zsh
+      self.nixosModules.bash
       self.nixosModules.yazi
       #self.nixosModules.stirlingpdf
       self.nixosModules.whatmp3
@@ -35,7 +35,7 @@
       self.nixosModules.radicale
       self.nixosModules.navidrome
       self.nixosModules.thelounge
-      self.nixosModules.koito
+      # self.nixosModules.koito
       self.nixosModules.immich
       # self.nixosModules.tinyproxy
       # self.nixosModules.tinyproxysecrets

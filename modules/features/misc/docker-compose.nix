@@ -12,6 +12,8 @@
     sops.secrets = {
       "vaultwarden-backup.env" = {};
       "yamtrack.env" = {};
+      "multi-scrobbler.env" = {};
+      "recyclarr" = {};
     };
     # Runtime
     virtualisation.podman = {
@@ -36,6 +38,9 @@
     # Containers
     virtualisation.oci-containers.containers."multi-scrobbler" = {
         image = "docker.io/foxxmd/multi-scrobbler:latest";
+        environmentFiles = [
+          config.sops.secrets."multi-scrobbler.env".path
+        ];
         environment = {
         "BASE_URL" = "http://192.168.0.122:9078";
         "TZ" = "Asia/Kolkata";
@@ -71,7 +76,10 @@
         ];
     };
     virtualisation.oci-containers.containers."recyclarr" = {
-        image = "ghcr.io/recyclarr/recyclarr:8";
+        image = "ghcr.io/recyclarr/recyclarr:9";
+        environmentFiles = [
+          config.sops.secrets."recyclarr".path
+        ];
         environment = {
         "PGID" = "100";
         "PUID" = "1000";
@@ -79,6 +87,9 @@
         };
         volumes = [
         "/home/kin/data/recyclarr:/config:rw"
+        ];
+        ports = [
+          "7982:7982/tcp"
         ];
         log-driver = "journald";
         extraOptions = [
@@ -130,6 +141,47 @@
       ];
     };
     systemd.services."podman-deluge" = {
+      serviceConfig = {
+        Restart = lib.mkOverride 90 "always";
+      };
+      after = [
+        "podman-network-services_default.service"
+      ];
+      requires = [
+        "podman-network-services_default.service"
+      ];
+      partOf = [
+        "podman-compose-services-root.target"
+      ];
+      wantedBy = [
+        "podman-compose-services-root.target"
+      ];
+    };
+    virtualisation.oci-containers.containers."delugeflac" = {
+      image = "lscr.io/linuxserver/deluge:latest";
+      environment = {
+        "DELUGE_LOGLEVEL" = "error";
+        "PGID" = "169";
+        "PUID" = "980";
+        "TZ" = "Asia/Kolkata";
+      };
+      volumes = [
+        "/home/kin/data/delugeflac/config:/config:rw"
+        "/mnt/multimedia/flac-music:/flac-music:rw"
+      ];
+      ports = [
+        "8113:8112/tcp"
+        "6882:6881/tcp"
+        "6882:6881/udp"
+        "58847:58846/tcp"
+      ];
+      log-driver = "journald";
+      extraOptions = [
+        "--network-alias=delugeflac"
+        "--network=services_default"
+      ];
+    };
+    systemd.services."podman-delugeflac" = {
       serviceConfig = {
         Restart = lib.mkOverride 90 "always";
       };

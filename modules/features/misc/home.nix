@@ -38,7 +38,7 @@
             name = "Gruvbox-Plus-Dark";
           };
           font = {
-            name = "Lato";
+            name = "Futura";
             size = 12;
           };
         };

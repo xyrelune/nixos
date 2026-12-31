@@ -25,8 +25,9 @@
       self.nixosModules.wg-quick
       self.nixosModules.emacs
       self.nixosModules.home
+      self.nixosModules.bash
       #self.nixosModules.fish
-      self.nixosModules.zsh
+      # self.nixosModules.zsh
       # self.nixosModules.tailscale
 
       inputs.sops-nix.nixosModules.sops
@@ -75,8 +76,8 @@
 
     users.users.kin = {
       isNormalUser = true;
-      extraGroups = ["wheel"];
-      #shell = pkgs.bash;
+      extraGroups = ["wheel" "uinput"];
+      shell = pkgs.bash;
       home = "/home/kin/";
       packages = with pkgs; [
         libnotify
@@ -201,7 +202,7 @@
         #mullvad
         #mullvad-vpn
         
-        #inputs.xwayland-satellite.packages.${pkgs.system}.xwayland-satellite
+        inputs.xwayland-satellite.packages.${pkgs.system}.xwayland-satellite
       ];
     };
 
@@ -221,6 +222,27 @@
       };
     };
 
+    # services.sunshine = {
+    #   enable = true;
+    #   autoStart = true;
+    #   capSysAdmin = true;
+    #   openFirewall = true;
+    # };
+    # # security.wrappers.sunshine = {
+    # #   owner = "root";
+    # #   group = "root";
+    # #   capabilities = "cap_sys_admin+p";
+    # #   source = "${pkgs.sunshine}/bin/sunshine";
+    # # };
+    # hardware.uinput.enable = true;
+    # hardware.opengl = {
+    #   enable = true;
+    #   extraPackages = with pkgs; [
+    #     vpl-gpu-rt
+    #     intel-media-driver
+    #   ];
+    # };
+    
     networking.wireless.enable = false;
     networking.wireless.iwd.enable = true;
     networking.networkmanager.wifi.backend = "iwd";

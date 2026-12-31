@@ -25,7 +25,7 @@
   }: {
     packages.myEmacs = inputs.wrapper-modules.wrappers.emacs.wrap {
       inherit pkgs;
-      package = pkgs.emacs-pgtk;
+      package = pkgs.emacs;
       userDirectory = "~/.emacs.d";
       earlyConfigFile = ''
         ;;; early-init.el --- Early emacs configuration -*- lexical-binding: t; -*-
@@ -89,22 +89,22 @@
           (require 'emms-info))
         
         ;; Doom Themes
-        ;; (use-package doom-themes
-        ;;   :custom
-        ;;   (doom-themes-enable-bold t)
-        ;;   (doom-themes-enable-italic t)
-        ;;   :config
-        ;;   (load-theme 'doom-gruvbox t))
-        
-        ;; Tokyo Night
-        (use-package tokyo-night
+        (use-package doom-themes
+          :custom
+          (doom-themes-enable-bold t)
+          (doom-themes-enable-italic t)
           :config
-          (load-theme 'tokyo-night t))
+          (load-theme 'doom-tokyo-night t))
+        
+        ;; ;; Tokyo Night
+        ;; (use-package tokyo-night
+        ;;   :config
+        ;;   (load-theme 'tokyo-night t))
         
         ;; Doom Modeline
-        ;; (use-package doom-modeline
-        ;;   :config
-        ;;   (doom-modeline-mode 1))
+        (use-package doom-modeline
+          :config
+          (doom-modeline-mode 1))
         
         (use-package bash-completion
           :config
@@ -113,7 +113,6 @@
                   (lambda ()
                     (add-hook 'completion-at-point-functions
                               'bash-completion-capf-nonexclusive nil t)))
-        (use-package eat)
         
         ;; Eshell
         (use-package eshell
@@ -215,9 +214,6 @@
         gcc
       ];
       emacsPackages = epkgs: with epkgs; [
-        #evil
-        #evil-collection
-	      eat
 	      emms
         nerd-icons
         vterm
@@ -226,7 +222,6 @@
         pdf-tools
         yaml-mode
         powershell
-        multi-vterm
         magit
         vterm-toggle
         org

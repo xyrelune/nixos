@@ -29,8 +29,8 @@
           lcdfilter = "default";
         };
         defaultFonts = {
-          serif = ["Lato"];
-          sansSerif = ["Lato"];
+          serif = ["Futura"];
+          sansSerif = ["Futura"];
           monospace = ["Iosevka Nerd Font Mono"];
         };
       };
