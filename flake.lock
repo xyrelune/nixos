@@ -529,10 +529,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798629170,
-        "narHash": "sha256-kk77GwnfT5Z5MYaonARyk4BY3Mv7xEDx8grOHgF2ZAY=",
+        "lastModified": 1798864166,
+        "narHash": "sha256-nSxX3X8fwhBczMPq5u0d9YNI+BvniLzq2x9c/Q8DeWQ=",
         "ref": "main",
-        "rev": "8533980039f846c38f742f292bb02385ac90721c",
+        "rev": "e4c3bfa9b19794d7b494dd6ea928a8c0dd3c1f9c",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/xyrelune/nix-secrets"

@@ -193,6 +193,7 @@ The default hosts structure goes as follows
         self.nixosModules.emacs
         self.nixosModules.home
         self.nixosModules.bash
+        self.nixosModules.templates
         #self.nixosModules.fish
         # self.nixosModules.zsh
         # self.nixosModules.tailscale
@@ -310,6 +311,7 @@ The default hosts structure goes as follows
             enableWideVine = true;
           })
           pinentry-tty
+          feishin
           
           inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
          
@@ -475,8 +477,8 @@ The default hosts structure goes as follows
         self.nixosModules.immich
         # self.nixosModules.tinyproxy
         # self.nixosModules.tinyproxysecrets
-        # self.nixosModules.headscale
-        # self.nixosModules.tailscale
+        self.nixosModules.headscale
+        self.nixosModules.tailscale
         #self.nixosModules.ollama
 
         #self.nixosModules.komga
@@ -791,7 +793,7 @@ The default hosts structure goes as follows
             "eDP-1" = {
               # off = _: {};
               mode = "1920x1200@60.003";
-              scale = 1;
+              scale = 1.25;
               #position = _: {
               #  props = {
               #    x = 0;
@@ -1436,7 +1438,7 @@ The default hosts structure goes as follows
     }: {
       packages.myEmacs = inputs.wrapper-modules.wrappers.emacs.wrap {
         inherit pkgs;
-        package = pkgs.emacs;
+        package = pkgs.emacs-pgtk;
         userDirectory = "~/.emacs.d";
         earlyConfigFile = ''
           <<emacs-early-init-el>>        
@@ -1469,6 +1471,7 @@ The default hosts structure goes as follows
           rainbow-mode
           pdf-tools
           yaml-mode
+          json-mode
           powershell
           magit
           vterm-toggle
@@ -1482,7 +1485,10 @@ The default hosts structure goes as follows
           doom-themes
           (treesit-grammars.with-grammars (grammars: with grammars; [
             tree-sitter-cpp
-            tree-sitter-nix 
+            tree-sitter-nix
+            tree-sitter-python
+            tree-sitter-json
+            tree-sitter-yaml
           ]))
           sops
           empv
@@ -1527,8 +1533,8 @@ The default hosts structure goes as follows
   (global-set-key (kbd "C-x e") #'my/eshell)
 
   ;; Font 
-  (set-face-attribute 'default nil :family "Iosevka Nerd Font Propo" :height 120)
-  (set-frame-font "Iosevka Nerd Font Propo 120" nil t)
+  (set-face-attribute 'default nil :family "Iosevka Nerd Font Propo" :height 110)
+  (set-frame-font "Iosevka Nerd Font Propo 110" nil t)
 
   ;; qol customizations
   (global-display-line-numbers-mode 1)
@@ -1740,7 +1746,7 @@ The default hosts structure goes as follows
 #+name: waybar-style.css
 #+begin_src css :tangle no
   #waybar {
-    font-family: 'Futura';
+    font-family: 'Iosevka Nerd Font Mono';
     font-size: 16px;
     font-weight: normal;
     background-color: rgba(26, 27, 38, 1);
@@ -2040,7 +2046,7 @@ scrollbar {
         inherit pkgs;
         settings = {
           font = {
-            size = 12.0;
+            size = 11.0;
             normal = {
               family = "Iosevka Nerd Font";
               style = "Regular";
@@ -2146,8 +2152,8 @@ scrollbar {
           pipewire = {
             "65-hires-audio.conf" = {
               "context.properties" = {
-                "default.clock.rate" = "44100";
-                "default.clock.allowed.rates" = [ "44100" ];
+                "default.clock.rate" = "48000";
+                "default.clock.allowed.rates" = [ "48000" ];
                 "default.clock.quantum" = "1024";
                 "default.clock.max-quantum" = "8192";
                 "default.clock.min-quantum" = "32";
@@ -2264,8 +2270,8 @@ scrollbar {
             lcdfilter = "default";
           };
           defaultFonts = {
-            serif = ["Futura"];
-            sansSerif = ["Futura"];
+            serif = ["Iosevka Nerd Font Mono"];
+            sansSerif = ["Iosevka Nerd Font Mono"];
             monospace = ["Iosevka Nerd Font Mono"];
           };
         };
@@ -3078,6 +3084,8 @@ This uses a config generated for wireguard servers running at my home.
    }: {
      flake.nixosModules.home = {
        pkgs,
+       lib,
+       config,
        ...
      }: {
        imports = [
@@ -3088,12 +3096,11 @@ This uses a config generated for wireguard servers running at my home.
          useGlobalPkgs = true;
          useUserPackages = true;
          backupFileExtension = "backup";
-
          
          users.kin = {
           home = {
             username = "kin";
-            homeDirectory = "/home/kin/";
+             homeDirectory = "/home/kin/";
             stateVersion = "25.11";
             sessionVariables = {
               TERM = "xterm-256color";
@@ -3111,15 +3118,15 @@ This uses a config generated for wireguard servers running at my home.
               name = "Gruvbox-Plus-Dark";
             };
             font = {
-              name = "Futura";
+              name = "Iosevka Nerd Font Mono";
               size = 12;
             };
           };
           qt = {
             enable = true;
             platformTheme.name = "gtk3";
-          };            
-          dconf = {
+          };             
+         dconf = {
             enable = true;
             settings = {
               "org/gnome/desktop/interface".color-scheme = "prefer-dark";
@@ -3131,11 +3138,41 @@ This uses a config generated for wireguard servers running at my home.
             name = "Bibata-Modern-Classic";
             package = pkgs.bibata-cursors;
           };
+          services.rescrobbled = {
+            enable = true;
+          };
         };
       };
     };
   }
-       
+#+end_src
+*** Templates
+#+begin_src nix :tangle modules/features/misc/templates.nix
+  {
+    self,
+    inputs,
+    ...
+  }: {
+    flake.nixosModules.templates = {
+      config,
+      lib,
+      ...
+    }: {
+      sops.secrets."rescrobbled/token" = {};
+
+      # Rescrobbled
+      sops.templates."rescrobbled_config.toml" = {
+        path = "/home/kin/.config/rescrobbled/config.toml";
+        owner = "kin";
+        mode = "0400";
+        content = ''            
+          [[listenbrainz]]
+          url = "https://scrobble.peanutbutter.quest/1/"
+          token = "${config.sops.placeholder."rescrobbled/token"}"
+        '';
+      };
+    };
+  }
 #+end_src
 ** Web
 *** Komga

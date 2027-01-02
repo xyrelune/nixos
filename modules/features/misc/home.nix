@@ -5,6 +5,8 @@
  }: {
    flake.nixosModules.home = {
      pkgs,
+     lib,
+     config,
      ...
    }: {
      imports = [
@@ -15,12 +17,11 @@
        useGlobalPkgs = true;
        useUserPackages = true;
        backupFileExtension = "backup";
-
        
        users.kin = {
         home = {
           username = "kin";
-          homeDirectory = "/home/kin/";
+           homeDirectory = "/home/kin/";
           stateVersion = "25.11";
           sessionVariables = {
             TERM = "xterm-256color";
@@ -38,15 +39,15 @@
             name = "Gruvbox-Plus-Dark";
           };
           font = {
-            name = "Futura";
+            name = "Iosevka Nerd Font Mono";
             size = 12;
           };
         };
         qt = {
           enable = true;
           platformTheme.name = "gtk3";
-        };            
-        dconf = {
+        };             
+       dconf = {
           enable = true;
           settings = {
             "org/gnome/desktop/interface".color-scheme = "prefer-dark";
@@ -57,6 +58,9 @@
           gtk.enable = true;
           name = "Bibata-Modern-Classic";
           package = pkgs.bibata-cursors;
+        };
+        services.rescrobbled = {
+          enable = true;
         };
       };
     };

@@ -58,7 +58,7 @@
       };
       "style.css".content = ''
           #waybar {
-            font-family: 'Futura';
+            font-family: 'Iosevka Nerd Font Mono';
             font-size: 16px;
             font-weight: normal;
             background-color: rgba(26, 27, 38, 1);

@@ -25,7 +25,7 @@
   }: {
     packages.myEmacs = inputs.wrapper-modules.wrappers.emacs.wrap {
       inherit pkgs;
-      package = pkgs.emacs;
+      package = pkgs.emacs-pgtk;
       userDirectory = "~/.emacs.d";
       earlyConfigFile = ''
         ;;; early-init.el --- Early emacs configuration -*- lexical-binding: t; -*-
@@ -54,8 +54,8 @@
         (global-set-key (kbd "C-x e") #'my/eshell)
         
         ;; Font 
-        (set-face-attribute 'default nil :family "Iosevka Nerd Font Propo" :height 120)
-        (set-frame-font "Iosevka Nerd Font Propo 120" nil t)
+        (set-face-attribute 'default nil :family "Iosevka Nerd Font Propo" :height 110)
+        (set-frame-font "Iosevka Nerd Font Propo 110" nil t)
         
         ;; qol customizations
         (global-display-line-numbers-mode 1)
@@ -221,6 +221,7 @@
         rainbow-mode
         pdf-tools
         yaml-mode
+        json-mode
         powershell
         magit
         vterm-toggle
@@ -234,7 +235,10 @@
         doom-themes
         (treesit-grammars.with-grammars (grammars: with grammars; [
           tree-sitter-cpp
-          tree-sitter-nix 
+          tree-sitter-nix
+          tree-sitter-python
+          tree-sitter-json
+          tree-sitter-yaml
         ]))
         sops
         empv

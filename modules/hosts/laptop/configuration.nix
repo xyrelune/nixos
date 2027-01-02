@@ -25,6 +25,7 @@
       self.nixosModules.emacs
       self.nixosModules.home
       self.nixosModules.bash
+      self.nixosModules.templates
       #self.nixosModules.fish
       # self.nixosModules.zsh
       # self.nixosModules.tailscale
@@ -142,6 +143,7 @@
           enableWideVine = true;
         })
         pinentry-tty
+        feishin
         
         inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
        

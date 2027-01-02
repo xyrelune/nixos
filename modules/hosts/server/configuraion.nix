@@ -39,8 +39,8 @@
       self.nixosModules.immich
       # self.nixosModules.tinyproxy
       # self.nixosModules.tinyproxysecrets
-      # self.nixosModules.headscale
-      # self.nixosModules.tailscale
+      self.nixosModules.headscale
+      self.nixosModules.tailscale
       #self.nixosModules.ollama
 
       #self.nixosModules.komga
